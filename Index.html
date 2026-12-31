@@ -1,0 +1,3285 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Happy New Year 2027 — D.El.Ed. Batch 2024–26 | 18 फरवरी • यादों का सफ़र</title>
+<style>
+  :root {
+    --sky-black: #000000;
+    --pink: #ff2e88;
+    --rose: #ff85b3;
+    --crimson: #ff3366;
+    --gold: #ffd700;
+    --champagne: #fff7fb;
+    --white: #ffffff;
+    --soft: rgba(255, 247, 251, 0.92);
+    --muted: rgba(246, 224, 238, 0.78);
+    --border-gold: rgba(255, 215, 0, 0.48);
+    --border-bright: rgba(255, 232, 168, 0.88);
+    --elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --velvet: cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: #000000;
+    color: var(--white);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  body.dhamaka-shake {
+    animation: dShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+  @keyframes dShake {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    15% { transform: translate3d(-7px, 4px, 0); }
+    30% { transform: translate3d(7px, -4px, 0); }
+    48% { transform: translate3d(-5px, -3px, 0); }
+    64% { transform: translate3d(4px, 3px, 0); }
+    82% { transform: translate3d(-2px, 1px, 0); }
+  }
+
+  /* =====================================================================
+     LAYER 1: VELVET PARALLAX + KEN BURNS SLIDING PHOTO STAGE
+     Hidden on Step 1 so Step 1 is a pure Black Twinkling Starry Sky!
+     ===================================================================== */
+  .photo-stage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    background: #000000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+  body.show-photos .photo-stage {
+    opacity: 1;
+  }
+
+  .edge-fill {
+    position: absolute;
+    inset: -18px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px) brightness(0.28) saturate(1.22);
+    opacity: 0;
+    transition: opacity 1.15s ease;
+  }
+  .edge-fill.show { opacity: 1; }
+
+  .slide-photo-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .slide-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center 36%;
+    opacity: 0;
+    transform: translate3d(60%, 0, 0) scale(1.00);
+    will-change: transform, opacity;
+  }
+  @media (min-aspect-ratio: 4/3) {
+    .slide-photo { object-position: center center; }
+  }
+  .slide-photo.animating {
+    transition: transform 1.25s var(--slide-ease), opacity 1.05s var(--velvet);
+  }
+  .slide-photo.is-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.00);
+  }
+  .slide-photo.ken-burns {
+    transition: transform 8.2s ease-out, opacity 1.05s var(--velvet);
+    transform: translate3d(0, 0, 0) scale(1.055);
+  }
+  .slide-photo.exit-left {
+    opacity: 0;
+    transform: translate3d(-24%, 0, 0) scale(0.96);
+  }
+  .slide-photo.exit-right {
+    opacity: 0;
+    transform: translate3d(24%, 0, 0) scale(0.96);
+  }
+
+  .cinema-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    background:
+      linear-gradient(180deg,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.08) 17%,
+        rgba(0, 0, 0, 0.00) 40%,
+        rgba(0, 0, 0, 0.48) 56%,
+        rgba(0, 0, 0, 0.82) 76%,
+        rgba(0, 0, 0, 0.94) 100%);
+  }
+  body.show-photos .cinema-scrim {
+    opacity: 1;
+  }
+  body.show-photos.dim-photo .cinema-scrim {
+    background: radial-gradient(circle at 50% 35%, rgba(16, 4, 24, 0.62) 0%, rgba(0, 0, 0, 0.92) 82%);
+  }
+
+  /* =====================================================================
+     LAYER 2: BLACK STARFIELD + MULTI-TYPE FIREWORKS CANVAS (Heart/Flower/Willow/Peony)
+     ===================================================================== */
+  #blastFlash {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%),
+      rgba(255, 252, 235, 0.62) 0%,
+      rgba(255, 215, 0, 0.34) 36%,
+      rgba(255, 46, 136, 0.16) 70%,
+      transparent 100%);
+    transition: opacity 0.55s ease-out;
+  }
+  #blastFlash.active {
+    opacity: 1;
+    transition: opacity 0.05s ease-in;
+  }
+
+  #fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 12;
+    pointer-events: none;
+  }
+  body.fx-front #fxCanvas {
+    z-index: 50;
+  }
+
+  /* =====================================================================
+     TOP PROGRESS LINE, INTRO AMBIENT SOUND PILL & MINIMAL HUD
+     ===================================================================== */
+  .progress-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+  }
+  #progressFill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--gold), var(--white));
+    transition: width 0.2s linear;
+  }
+
+
+  .top-hud {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 0 clamp(12px, 3.5vw, 32px);
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .top-hud.visible { opacity: 1; }
+  .hud-tag {
+    font-size: clamp(10px, 2.3vw, 12px);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    background: rgba(12, 12, 16, 0.78);
+    border: 1px solid var(--border-gold);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--crimson);
+    box-shadow: 0 0 10px var(--crimson);
+    animation: lubDub 1.0s infinite;
+  }
+
+  #mgrBtn {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    right: 14px;
+    z-index: 55;
+    cursor: pointer;
+    background: rgba(12, 12, 16, 0.80);
+    color: var(--gold);
+    border: 1px solid var(--border-gold);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform 0.25s var(--elastic), background 0.2s;
+  }
+  #mgrBtn:hover { background: rgba(255, 46, 136, 0.30); transform: scale(1.05); }
+  #mgrBtn.hidden { display: none !important; }
+
+  /* =====================================================================
+     HEARTBEAT (धड़कन) LUB-DUB & LIVE ECG ANIMATIONS
+     ===================================================================== */
+  @keyframes lubDub {
+    0%   { transform: scale(1); }
+    12%  { transform: scale(1.26); }
+    24%  { transform: scale(0.98); }
+    36%  { transform: scale(1.18); }
+    52%  { transform: scale(1); }
+    100% { transform: scale(1); }
+  }
+  @keyframes softBeatRing {
+    0%   { transform: scale(1); opacity: 0.82; }
+    16%  { transform: scale(1.04); opacity: 1; }
+    32%  { transform: scale(1); opacity: 0.88; }
+    44%  { transform: scale(1.028); opacity: 0.96; }
+    100% { transform: scale(1); opacity: 0.82; }
+  }
+  @keyframes ecgSweep {
+    0%   { stroke-dashoffset: 320; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  /* =====================================================================
+     4 FULL-WIDTH SLIDING STEPS
+     ===================================================================== */
+  .step {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 3.6vw, 32px) clamp(14px, 4vw, 36px);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(54px, 0, 0) scale(0.98);
+    transition: opacity 0.75s ease, transform 0.85s var(--slide-ease);
+  }
+  .step.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .step.passed {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-54px, 0, 0) scale(0.98);
+  }
+
+  /* ---------- STEP 1: CELESTIAL ASTROLABE PORTAL + LUXURY 18 FEB COUNTDOWN ---------- */
+  #step1 {
+    justify-content: center;
+    overflow-y: auto;
+    padding-top: clamp(50px, 8.5vh, 84px);
+    padding-bottom: clamp(44px, 7.5vh, 62px);
+    gap: clamp(8px, 1.5vh, 13px);
+  }
+
+  /* Silky GPU Staggered Entrance Choreography */
+  @keyframes s1GlideIn {
+    0%   { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.96); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  .s1-in {
+    opacity: 0;
+    animation: s1GlideIn 0.85s var(--slide-ease) forwards;
+  }
+  .s1-d1 { animation-delay: 0.08s; }
+  .s1-d2 { animation-delay: 0.18s; }
+  .s1-d3 { animation-delay: 0.30s; }
+  .s1-d4 { animation-delay: 0.42s; }
+  .s1-d5 { animation-delay: 0.54s; }
+  .s1-d6 { animation-delay: 0.66s; }
+
+  .s1-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(255, 215, 0, 0.07);
+    border: 1px solid rgba(255, 215, 0, 0.34);
+    font-size: clamp(10px, 2.5vw, 12px);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-shadow: 0 2px 8px #000;
+  }
+  .s1-kicker-star {
+    color: var(--rose);
+    font-size: 11px;
+    animation: lubDub 1.4s ease-in-out infinite;
+  }
+
+  /* 3D Perspective Celestial Astrolabe Emblem */
+  .emblem-stage {
+    perspective: 900px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+  }
+  .emblem-wrap {
+    position: relative;
+    width: clamp(166px, 41vw, 214px);
+    height: clamp(166px, 41vw, 214px);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* Concentric Heartbeat Sonar Ripples */
+  .sonar-ring {
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 215, 0, 0.45);
+    pointer-events: none;
+    animation: sonarPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .sonar-ring.sr2 {
+    border-color: rgba(255, 46, 136, 0.45);
+    animation-delay: 1.4s;
+  }
+  @keyframes sonarPulse {
+    0%   { transform: scale(0.76); opacity: 0.72; }
+    100% { transform: scale(1.26); opacity: 0; }
+  }
+
+  /* Delicate Rotating SVG Astrolabe Star-Tick Dial */
+  .astro-dial {
+    position: absolute;
+    inset: -4px;
+    width: calc(100% + 8px);
+    height: calc(100% + 8px);
+    pointer-events: none;
+    opacity: 0.72;
+    animation: spinCW 28s linear infinite;
+  }
+
+  /* 3D Tilted Golden & Rose Orbital Rings with Glowing Diamond Gems */
+  .halo-ring {
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    border: 1.6px solid rgba(255, 215, 0, 0.56);
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.22);
+    pointer-events: none;
+    animation: orbitTiltA 11s linear infinite;
+  }
+  .halo-ring.r2 {
+    inset: 14px;
+    border: 1.5px dashed rgba(255, 133, 179, 0.72);
+    box-shadow: 0 0 14px rgba(255, 46, 136, 0.26);
+    animation: orbitTiltB 8.5s linear infinite;
+  }
+  .halo-ring.r3 {
+    inset: 26px;
+    border: 1.5px solid transparent;
+    border-top-color: #ffffff;
+    border-right-color: var(--gold);
+    border-bottom-color: var(--pink);
+    animation: spinCW 5.6s linear infinite;
+  }
+  .orbit-gem {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    transform: rotate(45deg);
+    background: #ffffff;
+    box-shadow: 0 0 10px var(--gold), 0 0 18px var(--pink);
+  }
+  .halo-ring .g1 { top: -4px; left: calc(50% - 4px); background: var(--gold); }
+  .halo-ring .g2 { bottom: -4px; left: calc(50% - 4px); background: var(--rose); }
+  .halo-ring.r2 .g1 { top: calc(50% - 4px); left: -4px; background: #ffffff; }
+  .halo-ring.r2 .g2 { top: calc(50% - 4px); right: -4px; background: var(--gold); }
+
+  @keyframes spinCW { to { transform: rotate(360deg); } }
+  @keyframes spinCCW { to { transform: rotate(-360deg); } }
+  @keyframes orbitTiltA {
+    from { transform: rotateX(26deg) rotateY(14deg) rotateZ(0deg); }
+    to   { transform: rotateX(26deg) rotateY(14deg) rotateZ(360deg); }
+  }
+  @keyframes orbitTiltB {
+    from { transform: rotateX(-24deg) rotateY(-14deg) rotateZ(360deg); }
+    to   { transform: rotateX(-24deg) rotateY(-14deg) rotateZ(0deg); }
+  }
+
+  /* Inner Liquid-Gold & Rose Heartbeat Medallion with Specular Light Sweep */
+  .emblem-core {
+    position: relative;
+    overflow: hidden;
+    width: clamp(106px, 26vw, 138px);
+    height: clamp(106px, 26vw, 138px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 28% 22%, #ffffff 0%, #ffe680 28%, #ff4da6 74%, #420524 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 0 38px rgba(255, 46, 136, 0.66), 0 0 68px rgba(255, 215, 0, 0.36), inset 0 2px 10px rgba(255, 255, 255, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    color: #240316;
+    animation: softBeatRing 1.05s ease-in-out infinite;
+  }
+  .emblem-core::after {
+    content: '';
+    position: absolute;
+    inset: -30%;
+    background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.68) 50%, transparent 62%);
+    transform: translate3d(-120%, 0, 0);
+    animation: medallionSheen 4.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes medallionSheen {
+    0%, 58% { transform: translate3d(-120%, 0, 0); }
+    100%    { transform: translate3d(120%, 0, 0); }
+  }
+  .core-top {
+    font-size: clamp(8px, 1.9vw, 9.5px);
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.90;
+  }
+  .core-main {
+    font-size: clamp(11px, 2.8vw, 14.5px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 2px 0;
+    text-transform: uppercase;
+  }
+  .core-date {
+    font-size: clamp(9px, 2.2vw, 11px);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    background: rgba(36, 3, 22, 0.18);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 2px;
+  }
+
+  /* Liquid Metallic Shimmer Title + Star Hairline Divider */
+  .main-title {
+    font-size: clamp(25px, 7vw, 48px);
+    font-weight: 900;
+    line-height: 1.14;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 0 14px rgba(255, 46, 136, 0.85), 0 0 30px rgba(255, 215, 0, 0.72), 0 3px 10px #000;
+  }
+  .main-title.shimmer-gold {
+    background: linear-gradient(110deg, #ffffff 0%, #ffd700 24%, #ff85b3 46%, #ffffff 64%, #ffd700 84%, #ffffff 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 14px rgba(255, 46, 136, 0.62)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.95));
+    animation: titleShimmer 4.6s linear infinite;
+  }
+  @keyframes titleShimmer {
+    0%   { background-position: 0% center; }
+    100% { background-position: 220% center; }
+  }
+
+  .star-divider {
+    width: min(72%, 260px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: -2px 0 0;
+  }
+  .star-divider::before,
+  .star-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.65), transparent);
+  }
+  .star-divider svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--gold);
+    filter: drop-shadow(0 0 6px var(--gold));
+    flex-shrink: 0;
+  }
+
+  /* Luxury Heartbeat Countdown Capsule (Zero backdrop-filter -> 60fps!) */
+  .heartbeat-card {
+    position: relative;
+    overflow: hidden;
+    width: min(100%, 455px);
+    border-radius: 22px;
+    padding: clamp(11px, 2.6vw, 16px) clamp(12px, 3.2vw, 18px);
+    background: linear-gradient(165deg, rgba(22, 8, 28, 0.82) 0%, rgba(7, 7, 11, 0.88) 100%);
+    border: 1.5px solid rgba(255, 215, 0, 0.44);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82), 0 0 28px rgba(255, 46, 136, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .heartbeat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), #ffffff, var(--pink), transparent);
+    animation: topBeam 3.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes topBeam {
+    0%   { left: -60%; opacity: 0.4; }
+    50%  { opacity: 1; }
+    100% { left: 110%; opacity: 0.4; }
+  }
+  .hb-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .hb-heart-icon {
+    width: 20px;
+    height: 20px;
+    fill: var(--crimson);
+    filter: drop-shadow(0 0 8px rgba(255, 51, 102, 0.9));
+    animation: lubDub 1.0s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .hb-label {
+    font-size: clamp(11px, 2.7vw, 13px);
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .ecg-wrap {
+    width: 100%;
+    height: 24px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ecg-svg { width: 100%; max-width: 340px; height: 24px; }
+  .ecg-bg-line { fill: none; stroke: rgba(255, 46, 136, 0.22); stroke-width: 1.5; }
+  .ecg-live-line {
+    fill: none;
+    stroke: url(#ecgGrad);
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 120 200;
+    animation: ecgSweep 1.6s linear infinite;
+  }
+
+  .cd-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cd-box {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 215, 0, 0.28);
+    border-radius: 14px;
+    padding: 8px 4px 6px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .cd-box.sec-box {
+    border-color: rgba(255, 46, 136, 0.72);
+    background: linear-gradient(180deg, rgba(255, 46, 136, 0.18) 0%, rgba(255, 46, 136, 0.05) 100%);
+    box-shadow: 0 0 14px rgba(255, 46, 136, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  .cd-num {
+    font-size: clamp(20px, 5.2vw, 28px);
+    font-weight: 900;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.55);
+  }
+  .cd-box.sec-box .cd-num {
+    color: var(--gold);
+    animation: lubDub 1.0s ease-in-out infinite;
+  }
+  .cd-unit {
+    margin-top: 2px;
+    font-size: clamp(10px, 2.3vw, 11.5px);
+    font-weight: 700;
+    color: var(--rose);
+  }
+
+  .cd-foot {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 2px;
+  }
+  .cd-minutes-line {
+    font-size: clamp(11px, 2.6vw, 12.5px);
+    font-weight: 700;
+    color: var(--champagne);
+    font-variant-numeric: tabular-nums;
+  }
+  .cd-minutes-line strong { color: var(--gold); }
+  .journey-bar {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.11);
+    overflow: visible;
+    position: relative;
+  }
+  .journey-fill {
+    position: relative;
+    height: 100%;
+    width: 93%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink), var(--crimson), var(--gold));
+    transition: width 0.6s ease;
+  }
+  .journey-fill::after {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 10px var(--gold), 0 0 18px var(--pink);
+  }
+  .journey-caption {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .hero-lead {
+    max-width: 490px;
+    font-size: clamp(12.5px, 3.2vw, 15.5px);
+    line-height: 1.62;
+    color: var(--soft);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  }
+
+  /* Shimmering Magnetic CTA Button */
+  .royal-btn {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #ff2e88 0%, #ff7ab8 40%, #ffd700 100%);
+    color: #200314;
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    padding: 13px 32px;
+    border-radius: 999px;
+    font-size: clamp(14px, 3.5vw, 16.5px);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    box-shadow: 0 10px 30px rgba(255, 46, 136, 0.48), 0 0 28px rgba(255, 215, 0, 0.38);
+    transition: transform 0.32s var(--elastic), box-shadow 0.25s ease;
+  }
+  .royal-btn::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -55%;
+    width: 45%;
+    height: 180%;
+    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    transform: skewX(-18deg);
+    animation: btnSheen 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes btnSheen {
+    0%, 55% { left: -55%; }
+    100%    { left: 125%; }
+  }
+  .royal-btn .btn-arrow {
+    transition: transform 0.3s var(--elastic);
+    animation: arrowNudge 1.6s ease-in-out infinite;
+  }
+  @keyframes arrowNudge {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50%      { transform: translate3d(4px, 0, 0); }
+  }
+  .royal-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 12px 38px rgba(255, 46, 136, 0.72), 0 0 40px rgba(255, 215, 0, 0.62);
+  }
+  .royal-btn:active { transform: scale(0.92); transition: transform 0.08s ease; }
+
+  .intro-credit {
+    position: absolute;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    font-size: clamp(10.5px, 2.4vw, 12px);
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-shadow: 0 2px 10px #000;
+  }
+  .intro-credit strong { color: var(--gold); }
+
+  /* ---------- STEP 2: 2026 -> 2027 EMOTIONAL TRANSITION ---------- */
+  .kicker {
+    font-size: clamp(11px, 2.5vw, 13px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+  }
+  .year-hero {
+    font-size: clamp(74px, 22vw, 152px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    background: linear-gradient(180deg, #ffffff 8%, #ffd700 56%, #ff2e88 100%);
+    -webkit-background-clip: text;
+    color: transparent;
+    transition: transform 0.55s var(--elastic), opacity 0.35s ease;
+    will-change: transform, opacity;
+  }
+  .year-hero.blast-out { transform: scale(1.36); opacity: 0; }
+  .year-hero.blast-in  { transform: scale(1.08); opacity: 1; }
+  .step2-sub {
+    max-width: 580px;
+    margin-top: 16px;
+    font-size: clamp(15px, 3.8vw, 20px);
+    line-height: 1.82;
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.8s ease, transform 0.85s var(--elastic);
+  }
+  .step2-sub.show { opacity: 1; transform: translate3d(0, 0, 0); }
+
+  /* ---------- STEP 3: LOWERED CLEAN TITLE + SMOOTH SLIDING MEMORIES + LIFTED 38 NAMES (NO YELLOW TAP HINT!) ---------- */
+  #step3 {
+    justify-content: space-between;
+    padding: max(76px, calc(env(safe-area-inset-top) + 66px)) clamp(10px, 3vw, 28px) max(10px, env(safe-area-inset-bottom));
+    gap: 0;
+  }
+  .s3-top {
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: clamp(10px, 2.4vh, 26px);
+    pointer-events: none;
+  }
+  .s3-title {
+    font-size: clamp(20px, 5.2vw, 34px);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 0 14px rgba(255, 46, 136, 0.90), 0 0 28px rgba(255, 215, 0, 0.76), 0 2px 10px #000;
+  }
+
+  .photo-dots {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .p-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.38);
+    cursor: pointer;
+    transition: width 0.38s var(--elastic), background 0.25s ease;
+  }
+  .p-dot.active {
+    width: 24px;
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+  }
+
+  .photo-clear-window {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 16vh;
+    cursor: pointer;
+    touch-action: pan-y;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .slide-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 215, 0, 0.36);
+    background: rgba(12, 12, 16, 0.38);
+    color: rgba(255, 255, 255, 0.84);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: transform 0.28s var(--elastic), opacity 0.2s, background 0.2s;
+  }
+  .slide-nav-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    background: rgba(255, 46, 136, 0.38);
+    border-color: var(--gold);
+  }
+  .slide-nav-btn:active { transform: scale(0.90); }
+  .slide-nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  .names-lower-zone {
+    width: 100%;
+    max-width: 980px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: clamp(56px, 12dvh, 118px);
+  }
+  @media (min-aspect-ratio: 4/3) {
+    .names-lower-zone {
+      margin-bottom: clamp(28px, 6dvh, 62px);
+    }
+  }
+
+  .names-viewport {
+    position: relative;
+    width: 100%;
+    height: clamp(190px, 35dvh, 280px);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  }
+  #namesTrack {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
+    padding: 12px 6px 28px;
+    will-change: transform;
+  }
+  @media (min-width: 680px) {
+    #namesTrack { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 18px; }
+  }
+  @media (min-width: 1024px) {
+    #namesTrack { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .name-btn {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    color: #ffffff;
+    font-size: clamp(13.5px, 3.3vw, 16.5px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: left;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.98), 0 0 12px rgba(0, 0, 0, 0.95), 0 0 2px #000;
+    transition: transform 0.25s var(--elastic);
+  }
+  .name-btn .n-num {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--gold);
+    min-width: 20px;
+  }
+  .name-btn .n-txt {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #ffffff;
+  }
+  .name-btn.focus-row { transform: scale(1.06); }
+  .name-btn.focus-row .n-txt {
+    text-shadow: 0 2px 8px #000, 0 0 16px rgba(255, 215, 0, 0.85), 0 0 26px rgba(255, 46, 136, 0.65);
+  }
+  .name-btn:active { transform: scale(0.88); transition: transform 0.08s ease; }
+
+  .dock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 2px;
+  }
+  .ctrl-btn {
+    cursor: pointer;
+    background: rgba(12, 12, 16, 0.82);
+    color: #ffffff;
+    border: 1px solid var(--border-gold);
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: transform 0.28s var(--elastic), background 0.2s ease;
+  }
+  .ctrl-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 46, 136, 0.36);
+    border-color: var(--border-bright);
+  }
+  .ctrl-btn:active { transform: scale(0.92); }
+
+  /* ---------- STEP 4: POETIC CURTAIN-CLOSE FINALE + LIVE HEARTBEAT TIMER ---------- */
+  #step4 {
+    justify-content: center;
+    overflow-y: auto;
+    padding: max(50px, calc(env(safe-area-inset-top) + 40px)) clamp(14px, 4vw, 36px) max(20px, env(safe-area-inset-bottom));
+  }
+  .finale-wrap {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px;
+  }
+  .f-reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 0.85s ease, transform 0.9s var(--slide-ease);
+  }
+  #step4.active .f-reveal { opacity: 1; transform: translate3d(0, 0, 0); }
+  #step4.active .f-d1 { transition-delay: 0.10s; }
+  #step4.active .f-d2 { transition-delay: 0.26s; }
+  #step4.active .f-d3 { transition-delay: 0.42s; }
+  #step4.active .f-d4 { transition-delay: 0.58s; }
+  #step4.active .f-d5 { transition-delay: 0.74s; }
+  #step4.active .f-d6 { transition-delay: 0.90s; }
+
+  .finale-countdown-strip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255, 46, 136, 0.16);
+    border: 1.5px solid var(--border-gold);
+    font-size: clamp(11.5px, 2.8vw, 13.5px);
+    font-weight: 800;
+    color: var(--champagne);
+    font-variant-numeric: tabular-nums;
+  }
+  .finale-countdown-strip strong { color: var(--gold); }
+
+  .thumb-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+  .f-thumb {
+    height: clamp(44px, 8vh, 64px);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1.5px solid var(--border-gold);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+    cursor: pointer;
+    transition: transform 0.34s var(--elastic), border-color 0.2s ease, box-shadow 0.25s ease;
+  }
+  .f-thumb:hover {
+    transform: translateY(-4px) scale(1.1);
+    border-color: #ffffff;
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.65);
+  }
+  .f-thumb:active { transform: scale(0.92); }
+
+  .finale-card {
+    width: 100%;
+    padding: clamp(14px, 3.6vw, 22px);
+    border-radius: 22px;
+    background: rgba(10, 10, 14, 0.84);
+    border: 1px solid var(--border-gold);
+    font-size: clamp(13.5px, 3.4vw, 16.5px);
+    line-height: 1.82;
+    color: #ffffff;
+  }
+  .finale-seal {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: clamp(12px, 3vw, 14px);
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .credit-plaque {
+    width: min(100%, 350px);
+    padding: 12px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 46, 136, 0.20), rgba(255, 215, 0, 0.14));
+    border: 1.5px solid var(--border-bright);
+  }
+  .cp-tag {
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    font-weight: 800;
+  }
+  .cp-name {
+    margin-top: 3px;
+    font-size: clamp(20px, 5vw, 26px);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+  }
+  .cp-sub {
+    margin-top: 2px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  /* =====================================================================
+     MODALS (Typewriter Personal Wish + All 38 Names + Cinema Photo Viewer)
+     ===================================================================== */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 4vw, 24px);
+    background: rgba(0, 0, 0, 0.86);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.32s ease;
+  }
+  .modal-bg.open { opacity: 1; pointer-events: auto; }
+
+  .wish-card {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    border-radius: 28px;
+    padding: clamp(22px, 5vw, 32px) clamp(18px, 5vw, 26px);
+    background: linear-gradient(155deg, #1a0624 0%, #09030f 100%);
+    border: 1.5px solid var(--border-bright);
+    box-shadow: 0 22px 64px rgba(0, 0, 0, 0.90), 0 0 42px rgba(255, 46, 136, 0.34);
+    text-align: center;
+    transform: scale(0.70) translate3d(0, 28px, 0);
+    transition: transform 0.46s var(--elastic);
+  }
+  .modal-bg.open .wish-card { transform: scale(1) translate3d(0, 0, 0); }
+
+  .wc-heart-crest {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff7fb, #ffd700 36%, #ff2e88 85%);
+    box-shadow: 0 0 26px rgba(255, 46, 136, 0.65);
+    margin-bottom: 10px;
+    animation: lubDub 1.05s ease-in-out infinite;
+  }
+  .wc-heart-crest svg { width: 26px; height: 26px; fill: #240318; }
+
+  .wc-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #240318;
+    background: linear-gradient(90deg, var(--gold), #ff85b3, var(--gold));
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .wc-name {
+    font-size: clamp(27px, 6.8vw, 38px);
+    font-weight: 900;
+    color: #ffffff;
+    margin: 4px 0 10px;
+    text-shadow: 0 0 24px rgba(255, 215, 0, 0.72), 0 0 36px rgba(255, 46, 136, 0.55);
+  }
+  .wc-bar {
+    width: 90px;
+    height: 2px;
+    margin: 0 auto 14px;
+    background: linear-gradient(90deg, transparent, var(--pink), var(--gold), var(--white), transparent);
+  }
+  .wc-msg {
+    font-size: clamp(14.5px, 3.7vw, 17px);
+    line-height: 1.88;
+    color: #ffffff;
+    margin-bottom: 16px;
+    min-height: 135px;
+    cursor: pointer;
+  }
+  .wc-msg strong { color: var(--gold); }
+  .type-cursor {
+    display: inline-block;
+    width: 2.5px;
+    height: 1.05em;
+    background: var(--gold);
+    margin-left: 3px;
+    vertical-align: -0.15em;
+    box-shadow: 0 0 8px var(--gold);
+    animation: blinkCur 0.72s step-end infinite;
+  }
+  @keyframes blinkCur {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  .wc-sign {
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .wc-sign.visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .wc-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+  .dir-item {
+    cursor: pointer;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border-gold);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: transform 0.25s var(--elastic), background 0.2s ease;
+  }
+  .dir-item:hover { transform: scale(1.04); background: rgba(255, 46, 136, 0.36); }
+
+  .mgr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 16px;
+  }
+  .mgr-item {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+  .mgr-item.is-first {
+    border-color: #ffffff;
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.55);
+  }
+  .mgr-item.is-hidden { opacity: 0.42; border-style: dashed; }
+  .mgr-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 9px;
+    background: #0d0d12;
+  }
+  .mgr-meta { font-size: 11px; font-weight: 800; color: var(--gold); }
+  .mgr-btns { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+  .mgr-mini {
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255, 46, 136, 0.25);
+    color: #fff;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .mgr-mini.del { background: rgba(220, 38, 38, 0.45); }
+  .mgr-mini.first { background: rgba(255, 215, 0, 0.28); color: var(--gold); }
+
+  .zoom-stage {
+    width: 100%;
+    max-width: 96vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    transform: scale(0.86) translate3d(0, 18px, 0);
+    transition: transform 0.48s var(--slide-ease);
+  }
+  #zoomModal.open .zoom-stage {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  .zoom-frame-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 2vw, 18px);
+  }
+  .zoom-img-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    padding: 3px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.85), rgba(255, 46, 136, 0.8), rgba(255, 255, 255, 0.78));
+    box-shadow: 0 18px 54px rgba(0, 0, 0, 0.88), 0 0 38px rgba(255, 46, 136, 0.35);
+    overflow: hidden;
+  }
+  #zoomImg {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(78vw, 760px);
+    max-height: 70dvh;
+    object-fit: contain;
+    border-radius: 13px;
+    background: #0a0a0f;
+    transition: opacity 0.38s ease, transform 0.45s var(--slide-ease);
+  }
+  #zoomImg.swapping { opacity: 0; transform: scale(0.96); }
+  .zoom-nav {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-gold);
+    background: rgba(12, 12, 16, 0.85);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.28s var(--elastic), background 0.2s;
+  }
+  .zoom-nav:hover { transform: scale(1.1); background: rgba(255, 46, 136, 0.42); }
+  .zoom-nav:active { transform: scale(0.90); }
+  .zoom-nav svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .zoom-dots { display: flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body class="dim-photo">
+
+<!-- Hairline Song Progress -->
+<div class="progress-line"><div id="progressFill"></div></div>
+
+<!-- LAYER 1: VELVET PARALLAX + KEN BURNS SLIDING PHOTO STAGE (Visible on Steps 2-4) -->
+<div class="photo-stage">
+  <div class="edge-fill" id="edgeA"></div>
+  <div class="edge-fill" id="edgeB"></div>
+  <div class="slide-photo-wrap">
+    <img class="slide-photo" id="photoA" alt="College Memory" decoding="async">
+    <img class="slide-photo" id="photoB" alt="College Memory" decoding="async">
+  </div>
+</div>
+<div class="cinema-scrim"></div>
+
+<!-- LAYER 2: BLACK TWINKLING STARRY SKY + MULTI-TYPE FIREWORKS (Heart, Flower, Willow, Peony) -->
+<div id="blastFlash"></div>
+<canvas id="fxCanvas"></canvas>
+
+
+<!-- Optional Photo Order Tool (Hidden cleanly; open with ?edit=1 if ever needed) -->
+<button id="mgrBtn" class="hidden" title="फ़ोटो क्रम बदलें">⚙️ फ़ोटो क्रम</button>
+
+<!-- Top Minimal HUD -->
+<header class="top-hud" id="topHud">
+  <span class="hud-tag"><span class="live-dot"></span><span id="hudCountdown">18 फ़रवरी तक शेष</span></span>
+  <span class="hud-tag" id="hudClock">00:00 / 01:04</span>
+</header>
+
+<!-- STEP 1: CELESTIAL ASTROLABE PORTAL + BLACK STARRY SKY + SHOOTING STARS + 18 FEB COUNTDOWN -->
+<section class="step active" id="step1">
+  <div class="s1-kicker-pill s1-in s1-d1">
+    <span class="s1-kicker-star">✦</span>
+    <span>एक सुनहरे अध्याय का आख़िरी पड़ाव</span>
+    <span class="s1-kicker-star">✦</span>
+  </div>
+
+  <div class="emblem-stage s1-in s1-d2">
+    <div class="emblem-wrap" id="emblemBtn" title="यादों का सफ़र शुरू करें">
+      <div class="sonar-ring"></div>
+      <div class="sonar-ring sr2"></div>
+
+      <!-- Rotating Celestial Astrolabe Star-Tick Dial -->
+      <svg class="astro-dial" viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="102" fill="none" stroke="rgba(255,215,0,0.28)" stroke-width="1" stroke-dasharray="2 8"/>
+        <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,133,179,0.22)" stroke-width="0.8"/>
+        <g fill="#ffd700">
+          <circle cx="110" cy="8" r="2.2"/><circle cx="212" cy="110" r="2.2"/>
+          <circle cx="110" cy="212" r="2.2"/><circle cx="8" cy="110" r="2.2"/>
+        </g>
+        <g fill="#ff85b3">
+          <circle cx="182" cy="38" r="1.8"/><circle cx="182" cy="182" r="1.8"/>
+          <circle cx="38" cy="182" r="1.8"/><circle cx="38" cy="38" r="1.8"/>
+        </g>
+      </svg>
+
+      <div class="halo-ring"><span class="orbit-gem g1"></span><span class="orbit-gem g2"></span></div>
+      <div class="halo-ring r2"><span class="orbit-gem g1"></span><span class="orbit-gem g2"></span></div>
+      <div class="halo-ring r3"></div>
+
+      <div class="emblem-core">
+        <span class="core-top">D.El.Ed. 2024–26</span>
+        <span class="core-main">Chapter Closes<br>in One Month</span>
+        <span class="core-date">18 FEB 2027</span>
+      </div>
+    </div>
+  </div>
+
+  <h1 class="main-title shimmer-gold s1-in s1-d3">Happy New Year 2027</h1>
+
+  <div class="star-divider s1-in s1-d3" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z"/></svg>
+  </div>
+
+  <div class="heartbeat-card s1-in s1-d4">
+    <div class="hb-header">
+      <svg class="hb-heart-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="hb-label">18 फरवरी 2027 • कॉलेज सफ़र पूरा होने में शेष</span>
+    </div>
+
+    <div class="ecg-wrap">
+      <svg class="ecg-svg" viewBox="0 0 320 26" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ff3366" stop-opacity="0.1"/>
+            <stop offset="45%" stop-color="#ff2e88"/>
+            <stop offset="78%" stop-color="#ffd700"/>
+            <stop offset="100%" stop-color="#ffffff"/>
+          </linearGradient>
+        </defs>
+        <path class="ecg-bg-line" d="M0,14 L95,14 L106,14 L112,10 L118,14 L126,14 L132,19 L140,2 L149,24 L156,11 L163,14 L176,14 L183,10 L191,14 L320,14"/>
+        <path class="ecg-live-line" d="M0,14 L95,14 L106,14 L112,10 L118,14 L126,14 L132,19 L140,2 L149,24 L156,11 L163,14 L176,14 L183,10 L191,14 L320,14"/>
+      </svg>
+    </div>
+
+    <div class="cd-grid">
+      <div class="cd-box">
+        <span class="cd-num" id="cdDays">00</span>
+        <span class="cd-unit">दिन</span>
+      </div>
+      <div class="cd-box">
+        <span class="cd-num" id="cdHours">00</span>
+        <span class="cd-unit">घंटे</span>
+      </div>
+      <div class="cd-box">
+        <span class="cd-num" id="cdMins">00</span>
+        <span class="cd-unit">मिनट</span>
+      </div>
+      <div class="cd-box sec-box">
+        <span class="cd-num" id="cdSecs">00</span>
+        <span class="cd-unit">सेकंड</span>
+      </div>
+    </div>
+
+    <div class="cd-foot">
+      <div class="cd-minutes-line" id="cdTotalMinsLine">बस <strong id="cdTotalMins">0</strong> मिनट और <strong id="cdLiveSec">00</strong> सेकंड का साथ बाकी…</div>
+      <div class="journey-bar"><div class="journey-fill" id="journeyFill"></div></div>
+      <div class="journey-caption">
+        <span>2024 की शुरुआत</span>
+        <span id="journeyPct">93% सफ़र पूरा</span>
+        <span>18 फ़रवरी 2027</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="hero-lead s1-in s1-d5">
+    हर बीतते सेकंड के साथ हमारे कॉलेज का यह सुनहरा दौर यादों में सिमट रहा है।
+  </p>
+
+  <button class="royal-btn s1-in s1-d6" id="openBtn">
+    <span>यादों का सफ़र शुरू करें</span>
+    <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+  <div class="intro-credit">स्नेह एवं यादों के साथ • <strong>Vijay Verma</strong></div>
+</section>
+
+<!-- STEP 2: 2026 -> 2027 EMOTIONAL TRANSITION -->
+<section class="step" id="step2">
+  <div class="kicker">18 फरवरी 2027 • D.El.Ed. 2024–26 का आख़िरी पड़ाव</div>
+  <div class="year-hero" id="yearHero">2026</div>
+  <p class="step2-sub" id="step2Sub">
+    अनजान बनकर मिले थे एक कॉलेज में, आज एक परिवार बन गए।<br>
+    आने वाला नया साल 2027 हर साथी के सपनों को नई उड़ान और शानदार कामयाबी दे।
+  </p>
+</section>
+
+<!-- STEP 3: CLEAN TITLE + SMOOTH SLIDING MEMORIES + PURE WHITE 38 NAMES (NO YELLOW TAP HINT) -->
+<section class="step" id="step3">
+  <div class="s3-top">
+    <h2 class="s3-title">Happy New Year 2027</h2>
+    <div class="photo-dots" id="photoDots"></div>
+  </div>
+
+  <div class="photo-clear-window" id="photoWindow" title="तस्वीर बड़ा देखने के लिए टैप करें या स्वाइप करें">
+    <button type="button" class="slide-nav-btn" id="prevPhotoBtn" aria-label="पिछली तस्वीर">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" class="slide-nav-btn" id="nextPhotoBtn" aria-label="अगली तस्वीर">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="names-lower-zone">
+    <div class="names-viewport" id="namesViewport">
+      <div id="namesTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4: BEAUTIFUL POETIC CURTAIN-CLOSE FINALE + LIVE HEARTBEAT COUNTDOWN -->
+<section class="step" id="step4">
+  <div class="finale-wrap">
+    <div class="finale-countdown-strip f-reveal f-d1">
+      <svg class="hb-heart-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span id="finaleCountdownText">18 फरवरी में शेष: 00 दिन • 00 घंटे • 00 मिनट • 00 सेकंड</span>
+    </div>
+
+    <h2 class="main-title f-reveal f-d2" style="font-size: clamp(24px, 6.2vw, 42px);">Happy New Year 2027</h2>
+
+    <div class="thumb-strip f-reveal f-d3" id="thumbStrip"></div>
+
+    <div class="finale-card f-reveal f-d4">
+      18 फरवरी को हमारे D.El.Ed. कॉलेज के ये सुनहरे दिन यादों की किताब में सहेज लिए जाएँगे। कल हमारे रास्ते और मंज़िलें भले ही अलग हो जाएँ, पर कॉलेज के इस सफ़र की सच्ची दोस्ती और आप सभी का साथ हमेशा दिल में ज़िंदा रहेगा। ईश्वर करे 2027 हर साथी को शानदार कामयाबी और अनंत खुशियाँ दे।
+      <br><span class="finale-seal">“कॉलेज का एक सफ़र जो पूरा होकर भी, हमेशा हमारी यादों में मुस्कुराता रहेगा।”</span>
+    </div>
+
+    <div class="credit-plaque f-reveal f-d5">
+      <div class="cp-tag">यादों के साथ प्रस्तुतकर्ता</div>
+      <div class="cp-name">Vijay Verma</div>
+      <div class="cp-sub">D.El.Ed. Batch 2024–26</div>
+    </div>
+
+    <div class="dock f-reveal f-d6">
+      <button class="royal-btn" id="replayBtn" style="padding: 11px 24px; font-size: 13.5px;">फिर से देखें</button>
+      <button class="ctrl-btn" id="openDirBtn" style="padding: 11px 18px;">सभी 38 साथी</button>
+    </div>
+  </div>
+</section>
+
+<!-- TYPEWRITER PERSONALIZED WISH MODAL -->
+<div class="modal-bg" id="wishModal" role="dialog" aria-modal="true">
+  <div class="wish-card" id="wishCard">
+    <div class="wc-heart-crest">
+      <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div><br>
+    <div class="wc-badge">Happy New Year 2027 • D.El.Ed. 2024–26</div>
+    <h3 class="wc-name" id="wcName">Name</h3>
+    <div class="wc-bar"></div>
+    <p class="wc-msg" id="wcMsg"></p>
+    <div class="wc-sign" id="wcSign">नववर्ष 2027 की हार्दिक शुभकामनाएँ — <strong>Vijay Verma</strong></div>
+    <div class="wc-actions">
+      <button class="royal-btn" id="closeWishBtn" style="padding: 10px 30px; font-size: 14px;">आगे देखें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Full 38 Batchmates Directory Modal -->
+<div class="modal-bg" id="dirModal" role="dialog" aria-modal="true">
+  <div class="wish-card" style="max-width: 560px;">
+    <div class="wc-badge">सभी 38 साथी • D.El.Ed. 2024–26</div>
+    <div class="dir-grid" id="dirGrid"></div>
+    <button class="ctrl-btn" id="closeDirBtn">बंद करें</button>
+  </div>
+</div>
+
+<!-- Optional Visual Photo Order Manager (accessible with ?edit=1) -->
+<div class="modal-bg" id="mgrModal" role="dialog" aria-modal="true">
+  <div class="wish-card" style="max-width: 560px;">
+    <div class="wc-badge">📸 फ़ोटो क्रम सेट करें</div>
+    <p style="font-size:12.5px; color:var(--soft); line-height:1.5; margin-bottom:6px;">
+      जिस फ़ोटो को सबसे पहले दिखाना है उस पर <strong>⭐ 1st बनाएँ</strong> दबाएँ और जिसे हटाना है उस पर <strong>🗑️ हटाएँ</strong> दबाएँ — फिर नीचे से फाइनल <strong>index.html</strong> सेव कर लें।
+    </p>
+    <div class="mgr-grid" id="mgrGrid"></div>
+    <div id="mgrStatus" style="font-size:12px; color:#9effb8; min-height:18px; margin-bottom:10px;"></div>
+    <div class="wc-actions">
+      <button class="royal-btn" id="exportCleanBtn" style="padding: 10px 20px; font-size: 12.5px;">💾 फाइनल index.html सेव करें</button>
+      <button class="ctrl-btn" id="closeMgrBtn">बंद करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Silky Emotional Full-Photo Cinema Viewer -->
+<div class="modal-bg" id="zoomModal" role="dialog" aria-modal="true">
+  <div class="zoom-stage" id="zoomStage">
+    <div class="zoom-frame-row">
+      <button type="button" class="zoom-nav" id="zoomPrevBtn" aria-label="पिछली तस्वीर">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="zoom-img-wrap">
+        <img id="zoomImg" alt="College Memory">
+      </div>
+      <button type="button" class="zoom-nav" id="zoomNextBtn" aria-label="अगली तस्वीर">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="zoom-dots" id="zoomDots"></div>
+    <div class="hud-tag" id="zoomLabel">01 / 08</div>
+    <button class="ctrl-btn" id="closeZoomBtn">वापस जाएँ</button>
+  </div>
+</div>
+
+<!-- Intro Emotional Web-Music (Plays softly on Step 1 until Start is clicked) -->
+<audio id="introAmbAudio" loop playsinline></audio>
+
+<!-- Single Main Song Track (Plays from Click until Track Ends — Smooth Fade-In & Fade-Out) -->
+<audio id="mainAudio" playsinline preload="auto">
+  <source src="https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/main/vidssave.com%20Chand%20Taron%20Main%20Nazar%20Aaye%20-%202nd%20October%20%28Ek%20aisi%20bhi%20woh%20ghadi%20thi%2C%20kya%20zamana%20tha%29%20Music%20songs%2048KBPS.mp3" type="audio/mpeg">
+  <source src="https://cdn.jsdelivr.net/gh/vijayverma1525-bit/Vijay-@main/vidssave.com%20Chand%20Taron%20Main%20Nazar%20Aaye%20-%202nd%20October%20%28Ek%20aisi%20bhi%20woh%20ghadi%20thi%2C%20kya%20zamana%20tha%29%20Music%20songs%2048KBPS.mp3" type="audio/mpeg">
+  <source src="https://vijayverma1525-bit.github.io/Vijay-/vidssave.com%20Chand%20Taron%20Main%20Nazar%20Aaye%20-%202nd%20October%20%28Ek%20aisi%20bhi%20woh%20ghadi%20thi%2C%20kya%20zamana%20tha%29%20Music%20songs%2048KBPS.mp3" type="audio/mpeg">
+</audio>
+
+<script id="photoConfigData" type="application/json">{"photos": [{"id": 6, "file": "retouch_2026123120484683.jpg", "title": "01 / 08 • D.El.Ed. 2024–26", "enabled": true, "urls": ["https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120484683.jpg", "https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/main/retouch_2026123120484683.jpg", "https://cdn.jsdelivr.net/gh/vijayverma1525-bit/Vijay-@02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120484683.jpg", "https://vijayverma1525-bit.github.io/Vijay-/retouch_2026123120484683.jpg"]}, {"id": 1, "file": "retouch_2026123120500119.jpg", "title": "02 / 08 • D.El.Ed. 2024–26", "enabled": true, "urls": ["https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/a503d42f62f4ee77d36adb7d936c59a1cc7653a4/retouch_2026123120500119.jpg", "https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/main/retouch_2026123120500119.jpg", "https://cdn.jsdelivr.net/gh/vijayverma1525-bit/Vijay-@a503d42f62f4ee77d36adb7d936c59a1cc7653a4/retouch_2026123120500119.jpg", "https://vijayverma1525-bit.github.io/Vijay-/retouch_2026123120500119.jpg"]}, {"id": 2, "file": "retouch_2026123120472447.jpg", "title": "03 / 08 • D.El.Ed. 2024–26", "enabled": true, "urls": ["https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120472447.jpg", "https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/main/retouch_2026123120472447.jpg", "https://cdn.jsdelivr.net/gh/vijayverma1525-bit/Vijay-@02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120472447.jpg", "https://vijayverma1525-bit.github.io/Vijay-/retouch_2026123120472447.jpg"]}, {"id": 3, "file": "retouch_2026123120474934.jpg", "title": "04 / 08 • D.El.Ed. 2024–26", "enabled": true, "urls": ["https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120474934.jpg", "https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/main/retouch_2026123120474934.jpg", "https://cdn.jsdelivr.net/gh/vijayverma1525-bit/Vijay-@02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120474934.jpg", "https://vijayverma1525-bit.github.io/Vijay-/retouch_2026123120474934.jpg"]}, {"id": 4, "file": "retouch_2026123120482312.jpg", "title": "05 / 08 • D.El.Ed. 2024–26", "enabled": true, "urls": ["https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120482312.jpg", "https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/main/retouch_2026123120482312.jpg", "https://cdn.jsdelivr.net/gh/vijayverma1525-bit/Vijay-@02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120482312.jpg", "https://vijayverma1525-bit.github.io/Vijay-/retouch_2026123120482312.jpg"]}, {"id": 5, "file": "retouch_2026123120491998.jpg", "title": "06 / 08 • D.El.Ed. 2024–26", "enabled": true, "urls": ["https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120491998.jpg", "https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/main/retouch_2026123120491998.jpg", "https://cdn.jsdelivr.net/gh/vijayverma1525-bit/Vijay-@02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120491998.jpg", "https://vijayverma1525-bit.github.io/Vijay-/retouch_2026123120491998.jpg"]}, {"id": 7, "file": "retouch_2026123120494055.jpg", "title": "07 / 08 • D.El.Ed. 2024–26", "enabled": true, "urls": ["https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120494055.jpg", "https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/main/retouch_2026123120494055.jpg", "https://cdn.jsdelivr.net/gh/vijayverma1525-bit/Vijay-@02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120494055.jpg", "https://vijayverma1525-bit.github.io/Vijay-/retouch_2026123120494055.jpg"]}, {"id": 8, "file": "retouch_2026123120501999.jpg", "title": "08 / 08 • 18 फरवरी • यादों का सफ़र", "enabled": true, "urls": ["https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120501999.jpg", "https://raw.githubusercontent.com/vijayverma1525-bit/Vijay-/main/retouch_2026123120501999.jpg", "https://cdn.jsdelivr.net/gh/vijayverma1525-bit/Vijay-@02558b0b61c01ef872a53f9c88d443b2f2d0ffae/retouch_2026123120501999.jpg", "https://vijayverma1525-bit.github.io/Vijay-/retouch_2026123120501999.jpg"]}], "hideManager": true}</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+
+  // =====================================================================
+  // 0) ALL SHARED CONSTANTS & STATE VARIABLES (ZERO TDZ BUGS!)
+  // =====================================================================
+  const NAMES = ["Aakriti", "Amresh Kumar Singh", "Anshu Singh", "Dilip Kumar Yadav", "Durgesh Patel", "Garima Chaurasia", "Nagendra Patel", "Neetu Yadav", "Neha Kumari", "Nikhil Kumar", "Pinkesh Kumar", "Poonam", "Poonam Prajapati", "Pragati Kumari", "Priyanka Chaurasia", "Priyanshu Chaubey", "Ragini Prajapati", "Rishu", "Ritu Kumari", "Sakshi Pandey", "Sakshi Yadav", "Sapna Pal", "Satlaj Rai", "Shivani Chaubey", "Shivani Mishra", "Shubhangi Sonkar", "Shweta Bharti", "Shweta Gond", "Somi Sinha", "Sonali Kumari", "Sonu Verma", "Sumit Maurya", "Sunil Gupta", "Sushmita", "Vaishali Singh", "Vineet Maurya", "Vishakha Bharti", "Vishal Yadav"];
+  const MESSAGE_TEMPLATES = ["प्रिय {NAME},\n\nअनजान बनकर मिले थे एक कॉलेज में, और आज देखते-ही-देखते 18 फरवरी को हमारे D.El.Ed. (2024–26) का यह सुनहरा अध्याय पूरा होने जा रहा है। इन दो वर्षों में आपका साथ, आपकी सादगी और हमारी प्यारी दोस्ती हमेशा दिल के सबसे ख़ास कोने में ज़िंदा रहेगी।\n\nकल हमारे रास्ते और मंज़िलें भले ही अलग हो जाएँ, लेकिन कॉलेज की ये यादें और हमारी दुआएँ हमेशा आपके साथ हैं। ईश्वर करे नया साल 2027 आपके जीवन में असीम खुशियाँ, सम्मान और बड़ी कामयाबी लेकर आए!", "प्रिय {NAME},\n\nकॉलेज की वो सुबह की हँसी, क्लासरूम की बातें और साथ बिताए बेफ़िक्र से दिन इतनी जल्दी बीत जाएँगे, सोचा न था। 18 फरवरी को भले ही इस कॉलेज का सफ़र पूरा हो जाए, पर आपकी मुस्कान और अपनापन हमेशा हमारी सबसे प्यारी याद बनकर साथ रहेंगे।\n\nदिल से यही कामना है कि नववर्ष 2027 आपकी हर मेहनत को सुनहरा रंग दे और आपके हर सपने को नई उड़ान दे!", "प्रिय {NAME},\n\nकुछ लोग अपने शांत स्वभाव, सादगी और सच्चे व्यवहार से दिल में हमेशा के लिए जगह बना लेते हैं। कॉलेज के इन दो वर्षों में आपने हर पल को और भी ख़ास बनाया है। अब जब इस कॉलेज जीवन के आख़िरी दिन क़रीब हैं, तो हर मुलाकात पहले से कहीं ज़्यादा अनमोल लग रही है।\n\nईश्वर से प्रार्थना है कि 2027 आपके जीवन में सुकून, उत्तम स्वास्थ्य, सम्मान और मनचाही सफलता की सौगात लेकर आए!", "प्रिय {NAME},\n\n18 फरवरी अब बस कुछ ही कदम दूर है — और इसी के साथ हमारे कॉलेज के सबसे ख़ूबसूरत दो साल यादों की किताब में सहेज लिए जाएँगे। भले ही आगे हम सब अपने-अपने सपनों की नई राह पर बढ़ चलें, पर D.El.Ed. 2024–26 का यह प्यारा परिवार हमेशा दिल से जुड़ा रहेगा।\n\nनया साल 2027 आपके करियर का सबसे गौरवशाली और खुशियों से भरा वर्ष साबित हो — यही सच्ची दुआ है!", "प्रिय {NAME},\n\nकॉलेज के इस प्यारे सफ़र में एक साथी के रूप में आपका सहयोग, अपनापन और सकारात्मक ऊर्जा हमेशा याद आएगी। इन दो सालों ने हमें सिर्फ़ पढ़ाई ही नहीं, बल्कि ज़िंदगी भर साथ निभाने वाली अनमोल दोस्ती और यादें दी हैं।\n\nप्रार्थना है कि नववर्ष 2027 आपके लिए एक सफल शिक्षक बनने की शुभ खबर और जीवन में अनंत मुस्कुराहटें लेकर आए!", "प्रिय {NAME},\n\nकल जब भी पीछे मुड़कर देखेंगे, तो कॉलेज के यही दिन, यही क्लासरूम और यही चेहरे सबसे पहले मुस्कुराते हुए याद आएँगे। 18 फरवरी को यह बैच पूरा ज़रूर हो जाएगा, पर दिल से जुड़ा हमारा यह रिश्ता कभी पुराना नहीं होगा।\n\nईश्वर करे नया साल 2027 आपकी हर अधूरी ख्वाहिश पूरी करे और आपका हर दिन नई कामयाबी से रोशन हो!"];
+  const TEMPLATE_MAP = [0, 1, 2, 3, 4, 0, 5, 1, 0, 2, 3, 4, 0, 5, 2, 1, 0, 3, 4, 5, 0, 2, 1, 3, 0, 4, 5, 2, 0, 1, 3, 4, 5, 0, 2, 1, 4, 3];
+
+  // Timeline State
+  let totalDur = 64.0;
+  let elapsed = 0;
+  let running = false;
+  let paused = false;
+  let finished = false;
+  let audioPlaying = false;
+  let currentStep = 1;
+  let switched2027 = false;
+  let prevTs = 0;
+  const FADE_IN_SEC = 3.2;
+  const FADE_OUT_SEC = 4.0;
+
+  // Intro Music State
+  let introAmbUrl = '';
+  let introFadeTimer = null;
+
+  // Photo & Zoom State
+  let allPhotos = [];
+  let activePhotos = [];
+  let dotEls = [];
+  let zoomDotEls = [];
+  let activeEdge = 'A';
+  let activePhoto = 'A';
+  let currentPhotoIdx = -1;
+  let kenBurnsTimer = null;
+  let manualPhotoLockUntil = 0;
+  let zoomOpen = false;
+  let zoomIdx = 0;
+  const resolvedByFile = {};
+
+  // Typewriter & Wish Modal State
+  let typeTimer = null;
+  let fullMsgText = '';
+  let activeFriendName = '';
+  let isTyping = false;
+  let pausedBeforeWish = false;
+  let wishFromFinale = false;
+
+  // Audio & Canvas FX State
+  let audioCtx = null;
+  let fxFrame = 0;
+  let megaFireworks = false;
+
+  // Load Photo Config
+  let appConfig = { photos: [], hideManager: true };
+  try {
+    appConfig = JSON.parse(document.getElementById('photoConfigData').textContent.trim());
+  } catch (e) {}
+  allPhotos = appConfig.photos || [];
+
+  // Core DOM References
+  const introAmbAudio = document.getElementById('introAmbAudio');
+  const mainAudio = document.getElementById('mainAudio');
+  const mgrBtn = document.getElementById('mgrBtn');
+
+  const edgeA = document.getElementById('edgeA');
+  const edgeB = document.getElementById('edgeB');
+  const photoA = document.getElementById('photoA');
+  const photoB = document.getElementById('photoB');
+  const photoDots = document.getElementById('photoDots');
+  const thumbStrip = document.getElementById('thumbStrip');
+  const emblemBtn = document.getElementById('emblemBtn');
+
+  const topHud = document.getElementById('topHud');
+  const hudCountdown = document.getElementById('hudCountdown');
+  const hudClock = document.getElementById('hudClock');
+  const progressFill = document.getElementById('progressFill');
+  const blastFlash = document.getElementById('blastFlash');
+
+  const cdDays = document.getElementById('cdDays');
+  const cdHours = document.getElementById('cdHours');
+  const cdMins = document.getElementById('cdMins');
+  const cdSecs = document.getElementById('cdSecs');
+  const cdTotalMins = document.getElementById('cdTotalMins');
+  const cdLiveSec = document.getElementById('cdLiveSec');
+  const cdTotalMinsLine = document.getElementById('cdTotalMinsLine');
+  const journeyFill = document.getElementById('journeyFill');
+  const journeyPct = document.getElementById('journeyPct');
+  const finaleCountdownText = document.getElementById('finaleCountdownText');
+
+  const steps = [
+    document.getElementById('step1'),
+    document.getElementById('step2'),
+    document.getElementById('step3'),
+    document.getElementById('step4')
+  ];
+  const yearHero = document.getElementById('yearHero');
+  const step2Sub = document.getElementById('step2Sub');
+  const namesViewport = document.getElementById('namesViewport');
+  const namesTrack = document.getElementById('namesTrack');
+
+  const wishModal = document.getElementById('wishModal');
+  const wishCard = document.getElementById('wishCard');
+  const wcName = document.getElementById('wcName');
+  const wcMsg = document.getElementById('wcMsg');
+  const wcSign = document.getElementById('wcSign');
+  const dirModal = document.getElementById('dirModal');
+  const dirGrid = document.getElementById('dirGrid');
+  const mgrModal = document.getElementById('mgrModal');
+  const mgrGrid = document.getElementById('mgrGrid');
+  const mgrStatus = document.getElementById('mgrStatus');
+  const zoomModal = document.getElementById('zoomModal');
+  const zoomStage = document.getElementById('zoomStage');
+  const zoomImg = document.getElementById('zoomImg');
+  const zoomLabel = document.getElementById('zoomLabel');
+  const zoomDots = document.getElementById('zoomDots');
+
+  if (!appConfig.hideManager || location.search.includes('edit=1')) {
+    mgrBtn.classList.remove('hidden');
+  }
+
+  // =====================================================================
+  // 1) LIVE REAL-TIME COUNTDOWN TO 18 FEBRUARY 2027
+  // =====================================================================
+  const BATCH_START_MS = new Date('2025-02-18T00:00:00+05:30').getTime();
+  const BATCH_END_MS   = new Date('2027-02-18T23:59:59+05:30').getTime();
+
+  function updateBatchCountdown() {
+    const now = Date.now();
+    const diff = BATCH_END_MS - now;
+
+    if (diff <= 0) {
+      cdDays.textContent = '00';
+      cdHours.textContent = '00';
+      cdMins.textContent = '00';
+      cdSecs.textContent = '00';
+      cdTotalMinsLine.innerHTML = '<strong>18 फरवरी</strong> — हमारा D.El.Ed. कॉलेज अध्याय सदा यादों में अमर हो गया।';
+      journeyFill.style.width = '100%';
+      journeyPct.textContent = '100% सफ़र पूर्ण';
+      hudCountdown.textContent = '18 फ़रवरी • यादों का सफ़र';
+      finaleCountdownText.innerHTML = '<strong>18 फरवरी 2027</strong> • D.El.Ed. सफ़र सदा यादों में';
+      return;
+    }
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const totalMinutes = Math.floor(totalSeconds / 60);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const secs = totalSeconds % 60;
+
+    const dStr = String(days).padStart(2, '0');
+    const hStr = String(hours).padStart(2, '0');
+    const mStr = String(mins).padStart(2, '0');
+    const sStr = String(secs).padStart(2, '0');
+
+    cdDays.textContent = dStr;
+    cdHours.textContent = hStr;
+    cdMins.textContent = mStr;
+    cdSecs.textContent = sStr;
+
+    cdTotalMins.textContent = totalMinutes.toLocaleString('en-IN');
+    cdLiveSec.textContent = sStr;
+
+    const pctDone = Math.max(0, Math.min(99.9, ((now - BATCH_START_MS) / (BATCH_END_MS - BATCH_START_MS)) * 100));
+    journeyFill.style.width = `${pctDone.toFixed(1)}%`;
+    journeyPct.textContent = `${pctDone.toFixed(1)}% सफ़र पूरा`;
+
+    hudCountdown.textContent = `${days} दिन • ${hStr}:${mStr}:${sStr} शेष`;
+    finaleCountdownText.innerHTML = `18 फरवरी में शेष: <strong>${days} दिन</strong> • <strong>${hStr} घं</strong> • <strong>${mStr} मि</strong> • <strong>${sStr} से</strong>`;
+  }
+  updateBatchCountdown();
+  setInterval(updateBatchCountdown, 1000);
+
+  // =====================================================================
+  // 2) STEP 1 NOSTALGIC BOLLYWOOD MELODY (Matches "Chand Taron Mein Nazar Aaye")
+  //    Warm F-Major / D-Minor Acoustic Guitar Plucks + Silky Strings + Sweet Flute
+  //    Autoplays silently without any button; stops cleanly when main song starts!
+  // =====================================================================
+  function buildNostalgicSongMatchWavUrl() {
+    const sr = 22050, bpm = 72, beat = 60 / bpm, totalBeats = 32;
+    const numSamples = Math.floor(sr * totalBeats * beat);
+    const buf = new Float32Array(numSamples);
+
+    const N = {
+      'F2':87.31,'G2':98.00,'A2':110.00,'Bb2':116.54,'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,
+      'G3':196.00,'A3':220.00,'Bb3':233.08,'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,
+      'G4':392.00,'A4':440.00,'Bb4':466.16,'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46
+    };
+
+    // Warm Cello/String Pad
+    function addWarmString(freq, sb, db, amp) {
+      const s0 = Math.floor(sb * beat * sr), len = Math.floor(db * beat * sr);
+      for (let i = 0; i < len && s0 + i < numSamples; i++) {
+        const t = i / sr;
+        const env = Math.min(1, i / (sr * 0.65)) * Math.min(1, (len - i) / (sr * 0.75));
+        const v = Math.sin(2*Math.PI*freq*t)*0.68 + Math.sin(2*Math.PI*freq*1.0025*t)*0.24 + Math.sin(4*Math.PI*freq*t)*0.08;
+        buf[s0 + i] += v * env * amp;
+      }
+    }
+
+    // Gentle Bollywood Acoustic Guitar / Harp Pluck
+    function addGuitarPluck(freq, sb, db, amp) {
+      const s0 = Math.floor(sb * beat * sr), len = Math.floor(db * beat * sr);
+      for (let i = 0; i < len && s0 + i < numSamples; i++) {
+        const t = i / sr;
+        const env = Math.min(1, i / (sr * 0.012)) * Math.exp(-t * 2.4);
+        const v = Math.sin(2*Math.PI*freq*t)*0.72 + Math.sin(4*Math.PI*freq*t)*0.22*Math.exp(-t*3.5) + Math.sin(6*Math.PI*freq*t)*0.06*Math.exp(-t*6.0);
+        buf[s0 + i] += v * env * amp;
+      }
+    }
+
+    // Sweet Nostalgic Bansuri / Music-Box Lead with Gentle Meend (Glide) & Vibrato
+    function addBansuriNote(freqFrom, freqTo, sb, db, amp) {
+      const s0 = Math.floor(sb * beat * sr), len = Math.floor(db * beat * sr);
+      let phase = 0;
+      for (let i = 0; i < len && s0 + i < numSamples; i++) {
+        const t = i / sr;
+        const glide = Math.min(1, t / 0.09);
+        const baseF = freqFrom + (freqTo - freqFrom) * (glide * (2 - glide));
+        const vib = 1 + 0.0042 * Math.sin(2*Math.PI*4.6*t) * Math.min(1, Math.max(0, (t - 0.14) * 2.5));
+        phase += (2 * Math.PI * baseF * vib) / sr;
+        const env = Math.min(1, i / (sr * 0.11)) * Math.min(1, (len - i) / (sr * 0.22));
+        const tone = Math.sin(phase)*0.82 + Math.sin(phase*2)*0.13 + Math.sin(phase*3)*0.05;
+        buf[s0 + i] += tone * env * amp;
+      }
+    }
+
+    // Romantic Nostalgic Progression: Fmaj7 -> Dm7 -> Bbmaj7 -> Csus4 -> C (Loops seamlessly)
+    const chords = [
+      { b:0,  bass:'F2',  pad:['F3','A3','C4','E4'],  arp:['F3','C4','A4','C4','F4','C4','A3','C4'] },
+      { b:4,  bass:'D3',  pad:['D3','A3','C4','F4'],  arp:['D3','A3','F4','A3','D4','A3','C4','A3'] },
+      { b:8,  bass:'Bb2', pad:['Bb2','F3','A3','D4'], arp:['Bb2','F3','D4','F3','A3','F3','D4','F3'] },
+      { b:12, bass:'C3',  pad:['C3','G3','C4','E4'],  arp:['C3','G3','E4','G3','C4','G3','E4','G3'] },
+      { b:16, bass:'A2',  pad:['A2','E3','A3','C4'],  arp:['A2','E3','C4','E3','A3','E3','C4','E3'] },
+      { b:20, bass:'D3',  pad:['D3','A3','D4','F4'],  arp:['D3','A3','F4','A3','D4','A3','F4','A3'] },
+      { b:24, bass:'Bb2', pad:['Bb2','F3','Bb3','D4'],arp:['Bb2','F3','D4','F3','Bb3','F3','D4','F3'] },
+      { b:28, bass:'C3',  pad:['C3','G3','Bb3','E4'], arp:['C3','G3','E4','G3','C4','G3','D4','C4'] }
+    ];
+
+    chords.forEach(c => {
+      if (N[c.bass]) addWarmString(N[c.bass], c.b, 4.1, 0.14);
+      c.pad.forEach(k => N[k] && addWarmString(N[k], c.b, 4.1, 0.08));
+      c.arp.forEach((k, idx) => N[k] && addGuitarPluck(N[k], c.b + idx * 0.5, 1.5, 0.17));
+    });
+
+    // Heartfelt Bollywood Nostalgic Melody (Chand Taron vibe — warm, sweet, memorable)
+    const melody = [
+      ['C5','C5', 0.5, 1.25], ['D5','C5', 1.75, 0.75], ['A4','A4', 2.5, 1.4],
+      ['A4','C5', 4.0, 1.25], ['Bb4','A4', 5.25, 0.75], ['G4','F4', 6.0, 1.8],
+      ['F4','G4', 8.0, 1.0],  ['A4','Bb4', 9.0, 1.25], ['A4','G4', 10.25, 1.5],
+      ['G4','A4', 12.0, 1.25],['G4','G4', 13.25, 2.2],
+      ['A4','C5', 16.0, 1.25],['E5','D5', 17.25, 1.0], ['C5','C5', 18.25, 1.5],
+      ['D5','F5', 20.0, 1.25],['E5','D5', 21.25, 0.75],['C5','A4', 22.0, 1.8],
+      ['Bb4','D5',24.0, 1.25],['C5','Bb4',25.25, 0.75],['A4','G4', 26.0, 1.75],
+      ['G4','A4', 28.0, 1.0], ['G4','F4', 29.0, 1.25], ['E4','F4', 30.25, 1.6]
+    ];
+    melody.forEach(([f1, f2, s, d]) => {
+      if (N[f1] && N[f2]) addBansuriNote(N[f1], N[f2], s, d, 0.28);
+    });
+
+    // Soft Dual-Tap Warm Reverb/Delay
+    const d1 = Math.floor(0.32 * sr), d2 = Math.floor(0.58 * sr);
+    for (let i = d1; i < numSamples; i++) buf[i] += buf[i - d1] * 0.22;
+    for (let i = d2; i < numSamples; i++) buf[i] += buf[i - d2] * 0.12;
+
+    // Seamless Loop Cross-Fade Edges
+    const fade = Math.floor(sr * 0.12);
+    for (let i = 0; i < fade; i++) {
+      const k = i / fade;
+      buf[i] *= k;
+      buf[numSamples - 1 - i] *= k;
+    }
+
+    let maxV = 0.001;
+    for (let i = 0; i < numSamples; i++) if (Math.abs(buf[i]) > maxV) maxV = Math.abs(buf[i]);
+    const gain = 0.78 / maxV;
+
+    const ab = new ArrayBuffer(44 + numSamples * 2), v = new DataView(ab);
+    const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    ws(0,'RIFF'); v.setUint32(4, 36 + numSamples * 2, true); ws(8,'WAVE'); ws(12,'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36,'data'); v.setUint32(40, numSamples * 2, true);
+    let off = 44;
+    for (let i = 0; i < numSamples; i++) {
+      const s = Math.max(-1, Math.min(1, buf[i] * gain));
+      v.setInt16(off, s < 0 ? s * 32768 : s * 32767, true); off += 2;
+    }
+    return URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
+  }
+
+  function tryStartIntroMusic() {
+    if (currentStep !== 1 || running) return;
+    try {
+      if (!introAmbUrl) {
+        introAmbUrl = buildNostalgicSongMatchWavUrl();
+        introAmbAudio.src = introAmbUrl;
+      }
+      introAmbAudio.volume = 0.58;
+      const p = introAmbAudio.play();
+      if (p !== undefined) {
+        p.catch(() => {});
+      }
+    } catch (e) {}
+  }
+
+  function fadeOutIntroMusic() {
+    clearInterval(introFadeTimer);
+    if (introAmbAudio.paused) return;
+    introFadeTimer = setInterval(() => {
+      try {
+        if (introAmbAudio.volume > 0.08) {
+          introAmbAudio.volume = Math.max(0, introAmbAudio.volume - 0.10);
+        } else {
+          clearInterval(introFadeTimer);
+          introAmbAudio.pause();
+          introAmbAudio.currentTime = 0;
+        }
+      } catch (e) {
+        clearInterval(introFadeTimer);
+        try { introAmbAudio.pause(); } catch (err) {}
+      }
+    }, 35);
+  }
+
+  // Autoplay immediately on load + silent gesture unlock if browser policy pauses initial autoplay
+  tryStartIntroMusic();
+  setTimeout(() => tryStartIntroMusic(), 250);
+
+  function unlockIntroOnFirstGesture(e) {
+    if (currentStep !== 1 || running) return;
+    if (e.target && (e.target.closest('#openBtn') || e.target.closest('#emblemBtn'))) return;
+    if (introAmbAudio.paused) tryStartIntroMusic();
+  }
+  document.addEventListener('pointerdown', unlockIntroOnFirstGesture, { passive: true });
+  document.addEventListener('touchstart', unlockIntroOnFirstGesture, { passive: true });
+
+  // =====================================================================
+  // 3) WEB AUDIO ENGINE (Soft Firework Pop, Heartbeat, Harp, Mega Boom)
+  // =====================================================================
+  function getAudioCtx() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && AC) audioCtx = new AC();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) {}
+    return audioCtx;
+  }
+
+  function playSoftPop() {
+    try {
+      if (!audioCtx || audioCtx.state !== 'running' || mainAudio.muted) return;
+      const now = audioCtx.currentTime;
+      const len = Math.floor(audioCtx.sampleRate * 0.11);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.045, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      src.connect(g);
+      g.connect(audioCtx.destination);
+      src.start(now);
+    } catch (e) {}
+  }
+
+  function playSingleHeartbeat(delaySec = 0, vol = 0.34) {
+    const ac = getAudioCtx();
+    if (!ac || mainAudio.muted) return;
+    const t0 = ac.currentTime + delaySec;
+    [
+      { off: 0.00, fStart: 78, fEnd: 34, dur: 0.16, gain: vol },
+      { off: 0.21, fStart: 66, fEnd: 30, dur: 0.14, gain: vol * 0.72 }
+    ].forEach(b => {
+      const osc = ac.createOscillator(), g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(b.fStart, t0 + b.off);
+      osc.frequency.exponentialRampToValueAtTime(b.fEnd, t0 + b.off + b.dur);
+      g.gain.setValueAtTime(0.0001, t0 + b.off);
+      g.gain.linearRampToValueAtTime(b.gain, t0 + b.off + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + b.off + b.dur + 0.04);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(t0 + b.off); osc.stop(t0 + b.off + b.dur + 0.06);
+    });
+  }
+
+  function playSoftPhotoTouchNote(stepIdx = 0) {
+    const ac = getAudioCtx();
+    if (!ac || mainAudio.muted) return;
+    const scale = [392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 783.99, 880.0];
+    const f = scale[stepIdx % scale.length];
+    const now = ac.currentTime;
+    const osc = ac.createOscillator(), g = ac.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.09, now + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+    osc.connect(g); g.connect(ac.destination);
+    osc.start(now); osc.stop(now + 1.3);
+  }
+
+  function playEmotionalIntroMelody() {
+    const ac = getAudioCtx();
+    if (!ac || mainAudio.muted) return;
+    const now = ac.currentTime;
+
+    playSingleHeartbeat(0.0, 0.34);
+    playSingleHeartbeat(0.95, 0.24);
+
+    [220.0, 329.63, 493.88].forEach((freq) => {
+      const osc = ac.createOscillator(), g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.075, now + 0.55);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(now); osc.stop(now + 3.5);
+    });
+
+    const notes = [349.23, 440.00, 523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((f, idx) => {
+      const t0 = now + idx * 0.09;
+      const osc = ac.createOscillator(), g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.16, t0 + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.85);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(t0); osc.stop(t0 + 1.95);
+    });
+  }
+
+  function playEmotionalClosingChime() {
+    const ac = getAudioCtx();
+    if (!ac || mainAudio.muted) return;
+    const now = ac.currentTime;
+    playSingleHeartbeat(0.0, 0.28);
+    const chord = [261.63, 329.63, 392.00, 493.88, 523.25, 659.25];
+    chord.forEach((f, idx) => {
+      const t0 = now + idx * 0.13;
+      const osc = ac.createOscillator(), g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.11, t0 + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.9);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(t0); osc.stop(t0 + 3.0);
+    });
+  }
+
+  function playMassiveBoom() {
+    const ac = getAudioCtx();
+    if (!ac || mainAudio.muted) return;
+    const now = ac.currentTime;
+
+    const sub = ac.createOscillator(), subGain = ac.createGain();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(145, now);
+    sub.frequency.exponentialRampToValueAtTime(30, now + 0.56);
+    subGain.gain.setValueAtTime(0.65, now);
+    subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+    sub.connect(subGain); subGain.connect(ac.destination);
+    sub.start(now); sub.stop(now + 0.70);
+
+    const blastLen = Math.floor(ac.sampleRate * 0.50);
+    const blastBuf = ac.createBuffer(1, blastLen, ac.sampleRate);
+    const bd = blastBuf.getChannelData(0);
+    for (let i = 0; i < blastLen; i++) {
+      bd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / blastLen, 1.9);
+    }
+    const blastSrc = ac.createBufferSource();
+    blastSrc.buffer = blastBuf;
+    const blastFlt = ac.createBiquadFilter(), blastGain = ac.createGain();
+    blastFlt.type = 'lowpass';
+    blastFlt.frequency.setValueAtTime(2100, now);
+    blastFlt.frequency.exponentialRampToValueAtTime(200, now + 0.48);
+    blastGain.gain.setValueAtTime(0.42, now);
+    blastGain.gain.exponentialRampToValueAtTime(0.001, now + 0.50);
+    blastSrc.connect(blastFlt); blastFlt.connect(blastGain); blastGain.connect(ac.destination);
+    blastSrc.start(now);
+
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => {
+      const s = ac.createOscillator(), g = ac.createGain();
+      s.type = 'sine';
+      s.frequency.setValueAtTime(f, now + 0.03 + idx * 0.045);
+      g.gain.setValueAtTime(0.001, now + 0.03 + idx * 0.045);
+      g.gain.exponentialRampToValueAtTime(0.11, now + 0.05 + idx * 0.045);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.65 + idx * 0.045);
+      s.connect(g); g.connect(ac.destination);
+      s.start(now + 0.03 + idx * 0.045); s.stop(now + 0.70 + idx * 0.045);
+    });
+  }
+
+  // =====================================================================
+  // 4) 60FPS COMBINED SPARKLE ENGINE:
+  //    (A) Black Twinkling Starfield + 5 Multi-Type Fireworks (Heart, Flower, Willow, Peony, Starburst)
+  //    (B) Previous Royal Diamond Star Sprites + Corner Sparkler Fountains + Diamond-Heart Bursts
+  // =====================================================================
+  const canvas = document.getElementById('fxCanvas');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  let DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  const MAX_PARTICLES = 680;
+  const MAX_SPRITE_SPARKS = 260;
+  const stars = [];
+  const ambientSparkles = [];
+  const rockets = [];
+  const particles = [];
+  const spriteSparks = [];
+  const shockwaves = [];
+  const shootingStars = [];
+  const FIREWORK_TYPES = ['heart', 'flower', 'willow', 'peony', 'starburst'];
+
+  // Silky 3D Parallax State for Step 1 Celestial Emblem
+  let tiltTargetX = 0, tiltTargetY = 0, tiltCurX = 0, tiltCurY = 0;
+  window.addEventListener('pointermove', (e) => {
+    if (currentStep !== 1) return;
+    tiltTargetY = ((e.clientX / Math.max(1, W)) - 0.5) * 16;
+    tiltTargetX = -((e.clientY / Math.max(1, H)) - 0.5) * 14;
+  }, { passive: true });
+  window.addEventListener('pointerleave', () => { tiltTargetX = 0; tiltTargetY = 0; });
+
+  function spawnShootingStar() {
+    const fromLeft = Math.random() < 0.65;
+    const sx = fromLeft ? (Math.random() * W * 0.55) : (W * 0.45 + Math.random() * W * 0.55);
+    const sy = Math.random() * H * 0.34;
+    const angle = fromLeft ? (0.28 + Math.random() * 0.25) : (Math.PI - 0.28 - Math.random() * 0.25);
+    const spd = 11 + Math.random() * 6;
+    shootingStars.push({
+      x: sx, y: sy,
+      vx: Math.cos(angle) * spd,
+      vy: Math.sin(angle) * spd,
+      len: 70 + Math.random() * 55,
+      alpha: 1,
+      decay: 0.022 + Math.random() * 0.012
+    });
+  }
+
+  // Pre-rendered Diamond Star & Glowing Orb Sprites (Pure GPU 60fps!)
+  const SPRITE_PALETTE = ['#ffffff', '#ffd700', '#ff2e88', '#ff85b3', '#ffe89e'];
+  const orbSprites = {};
+  const starSprites = {};
+
+  function makeOrbSprite(hex) {
+    const c = document.createElement('canvas');
+    c.width = 48; c.height = 48;
+    const g = c.getContext('2d');
+    const grd = g.createRadialGradient(24, 24, 1, 24, 24, 24);
+    grd.addColorStop(0, '#ffffff');
+    grd.addColorStop(0.28, hex);
+    grd.addColorStop(0.66, hex + '44');
+    grd.addColorStop(1, hex + '00');
+    g.fillStyle = grd; g.fillRect(0, 0, 48, 48);
+    return c;
+  }
+
+  function makeStarSprite(hex) {
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 64;
+    const g = c.getContext('2d');
+    const grd = g.createRadialGradient(32, 32, 1, 32, 32, 28);
+    grd.addColorStop(0, '#ffffff');
+    grd.addColorStop(0.26, hex + 'cc');
+    grd.addColorStop(1, hex + '00');
+    g.fillStyle = grd;
+    g.beginPath(); g.arc(32, 32, 28, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#ffffff';
+    g.beginPath();
+    g.moveTo(32, 3);  g.quadraticCurveTo(34, 30, 61, 32);
+    g.quadraticCurveTo(34, 34, 32, 61);
+    g.quadraticCurveTo(30, 34, 3, 32);
+    g.quadraticCurveTo(30, 30, 32, 3);
+    g.closePath(); g.fill();
+    return c;
+  }
+
+  SPRITE_PALETTE.forEach(col => {
+    orbSprites[col] = makeOrbSprite(col);
+    starSprites[col] = makeStarSprite(col);
+  });
+
+  function initStarsAndDiamonds() {
+    stars.length = 0;
+    const count = Math.min(150, Math.max(85, Math.floor((W * H) / 6800)));
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.55 + 0.35,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.026 + 0.008,
+        tint: i % 9 === 0 ? '#ffd700' : (i % 13 === 0 ? '#ff99cc' : '#fff7fb')
+      });
+    }
+    if (ambientSparkles.length === 0) {
+      for (let i = 0; i < 28; i++) {
+        ambientSparkles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vy: -(0.16 + Math.random() * 0.34),
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.03 + Math.random() * 0.04,
+          size: 10 + Math.random() * 14,
+          col: SPRITE_PALETTE[i % SPRITE_PALETTE.length]
+        });
+      }
+    }
+  }
+
+  function resizeCanvas() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    initStarsAndDiamonds();
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function pushParticle(p) {
+    if (particles.length >= MAX_PARTICLES) particles.shift();
+    particles.push(p);
+  }
+
+  function pushSpriteSpark(sp) {
+    if (spriteSparks.length >= MAX_SPRITE_SPARKS) spriteSparks.shift();
+    spriteSparks.push(sp);
+  }
+
+  class Particle {
+    constructor(x, y, vx, vy, color, size, decay, gravity, twinkle) {
+      this.x = x; this.y = y;
+      this.vx = vx; this.vy = vy;
+      this.color = color;
+      this.size = size;
+      this.alpha = 1;
+      this.decay = decay;
+      this.gravity = gravity;
+      this.twinkle = twinkle;
+    }
+    update() {
+      this.vx *= 0.982;
+      this.vy *= 0.982;
+      this.vy += this.gravity;
+      this.x += this.vx;
+      this.y += this.vy;
+      this.alpha -= this.decay;
+    }
+    draw() {
+      if (this.alpha <= 0) return;
+      const flick = this.twinkle && Math.random() > 0.6 ? 0.42 : 1;
+      ctx.globalAlpha = Math.max(0, this.alpha * flick);
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  class Rocket {
+    constructor(startX, tx, ty, type) {
+      this.x = startX;
+      this.y = H + 10;
+      this.tx = tx;
+      this.ty = ty;
+      const dx = tx - startX;
+      const dy = ty - this.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const sp = Math.min(15.5, Math.max(10.5, dist / 24));
+      this.vx = (dx / dist) * sp;
+      this.vy = (dy / dist) * sp;
+      this.type = type || FIREWORK_TYPES[Math.floor(Math.random() * FIREWORK_TYPES.length)];
+      this.dead = false;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      pushParticle(new Particle(this.x, this.y, (Math.random() - 0.5) * 0.45, 0.65, '#ffd700', 1.6, 0.058, 0.02, false));
+      if (Math.hypot(this.tx - this.x, this.ty - this.y) < 18 || this.y <= this.ty) {
+        this.dead = true;
+        burstFirework(this.x, this.y, this.type, false);
+      }
+    }
+    draw() {
+      ctx.globalAlpha = 1;
+      ctx.drawImage(starSprites['#ffffff'], this.x - 9, this.y - 9, 18, 18);
+    }
+  }
+
+  // Previous v18 Signature Glowing Diamond-Star Heart Burst!
+  function burstDiamondHeartSparkle(x, y, scale = 1.0, mega = false) {
+    const count = mega ? 56 : 38;
+    const heartCols = ['#ff2e88', '#ffd700', '#ffffff', '#ff85b3'];
+    shockwaves.push({
+      x, y, r: 6, maxR: (mega ? 170 : 108) * scale, alpha: 0.82,
+      color: '#ff85b3', lw: mega ? 3.0 : 2.1
+    });
+    for (let i = 0; i < count; i++) {
+      const t = (i / count) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      const mult = (0.26 + Math.random() * 0.04) * scale;
+      const col = heartCols[i % heartCols.length];
+      pushSpriteSpark({
+        x, y, vx: hx * mult, vy: hy * mult,
+        col, isStar: i % 2 === 0,
+        size: (i % 2 === 0 ? 17 : 10) * Math.min(1.2, scale),
+        alpha: 1, decay: 0.013 + Math.random() * 0.007,
+        gravity: 0.026, drag: 0.948
+      });
+    }
+  }
+
+  // New Multi-Type Firework Explosions (Heart, Flower, Golden Willow, Peony, Starburst)
+  function burstFirework(x, y, type, mini) {
+    const t = type || FIREWORK_TYPES[Math.floor(Math.random() * FIREWORK_TYPES.length)];
+    const mult = mini ? 0.68 : 1.05;
+    shockwaves.push({
+      x, y, r: 4, maxR: 68 * mult, alpha: 0.68,
+      color: (t === 'willow' || t === 'starburst') ? '#ffd700' : '#ff85b3', lw: 2.2
+    });
+    playSoftPop();
+
+    // Add 8 shimmering diamond star accents inside every firework burst!
+    for (let k = 0; k < 8; k++) {
+      const a = (Math.PI * 2 * k) / 8 + Math.random() * 0.3;
+      const sp = (1.6 + Math.random() * 2.8) * mult;
+      pushSpriteSpark({
+        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        col: SPRITE_PALETTE[k % SPRITE_PALETTE.length],
+        isStar: true, size: 14 + Math.random() * 6,
+        alpha: 0.95, decay: 0.02, gravity: 0.025, drag: 0.96
+      });
+    }
+
+    if (t === 'heart') {
+      const cols = ['#ff2e88', '#ff85b3', '#fff7fb', '#ffd700'];
+      const count = mini ? 26 : 46;
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count;
+        const hx = 16 * Math.pow(Math.sin(a), 3);
+        const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+        pushParticle(new Particle(x, y, hx * 0.24 * mult, hy * 0.24 * mult, cols[i % cols.length], 2.3, 0.014, 0.028, true));
+      }
+    } else if (t === 'flower') {
+      const count = mini ? 30 : 54;
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count;
+        const mod = (2.2 + 2.5 * Math.abs(Math.cos(4 * a))) * mult;
+        const col = i % 3 === 0 ? '#ffd700' : (i % 3 === 1 ? '#ff85b3' : '#fff7fb');
+        pushParticle(new Particle(x, y, Math.cos(a) * mod, Math.sin(a) * mod, col, 2.2, 0.014, 0.034, true));
+      }
+    } else if (t === 'willow') {
+      const count = mini ? 30 : 54;
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = (Math.random() * 5.0 + 1.2) * mult;
+        pushParticle(new Particle(x, y, Math.cos(a) * sp, Math.sin(a) * sp, i % 3 === 0 ? '#fff7fb' : '#ffd700', 2.0, 0.0095, 0.072, true));
+      }
+    } else if (t === 'starburst') {
+      const count = mini ? 28 : 48;
+      const cols = ['#ffd700', '#ffffff', '#00e5ff', '#ff85b3'];
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count;
+        const sp = ((i % 2 === 0) ? 5.2 : 2.5) * mult;
+        pushParticle(new Particle(x, y, Math.cos(a) * sp, Math.sin(a) * sp, cols[i % cols.length], 2.2, 0.014, 0.03, true));
+      }
+    } else {
+      const count = mini ? 24 : 38;
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count;
+        pushParticle(new Particle(x, y, Math.cos(a) * 5.0 * mult, Math.sin(a) * 5.0 * mult, '#ff2e88', 2.3, 0.014, 0.034, true));
+        pushParticle(new Particle(x, y, Math.cos(a) * 2.7 * mult, Math.sin(a) * 2.7 * mult, '#ffd700', 1.85, 0.013, 0.028, true));
+      }
+    }
+  }
+
+  function launchRocket(tx, ty, type) {
+    rockets.push(new Rocket(W * (0.14 + Math.random() * 0.72), tx, ty, type));
+  }
+
+  function launchSalvo(count) {
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        launchRocket(
+          W * (0.10 + Math.random() * 0.80),
+          H * (0.10 + Math.random() * 0.48),
+          FIREWORK_TYPES[i % FIREWORK_TYPES.length]
+        );
+      }, i * 165);
+    }
+  }
+
+  function spawnSoftTapHalo(x, y) {
+    shockwaves.push({ x, y, r: 4, maxR: 72, alpha: 0.72, color: '#ffd700', lw: 2.0 });
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2 + Math.random() * 0.25;
+      const sp = 1.6 + Math.random() * 2.4;
+      pushSpriteSpark({
+        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        col: i % 2 === 0 ? '#ffd700' : '#ff85b3',
+        isStar: true, size: 13 + Math.random() * 6,
+        alpha: 0.95, decay: 0.024, gravity: 0.02, drag: 0.95
+      });
+    }
+  }
+
+  function launchMegaDhamaka(x, y, withSound = true) {
+    document.body.classList.remove('dhamaka-shake');
+    void document.body.offsetWidth;
+    document.body.classList.add('dhamaka-shake');
+    setTimeout(() => document.body.classList.remove('dhamaka-shake'), 470);
+
+    blastFlash.style.setProperty('--bx', `${(x / W) * 100}%`);
+    blastFlash.style.setProperty('--by', `${(y / H) * 100}%`);
+    blastFlash.classList.add('active');
+    setTimeout(() => blastFlash.classList.remove('active'), 110);
+
+    if (withSound) playMassiveBoom();
+
+    const maxR = Math.max(W, H) * 0.45;
+    shockwaves.push({ x, y, r: 8, maxR, alpha: 0.72, color: '#ffd700', lw: 3 });
+
+    // Balanced, graceful burst (not overcrowded)
+    burstDiamondHeartSparkle(x, y, 0.80, false);
+    burstFirework(x, y, 'flower', true);
+  }
+
+  function renderFX() {
+    fxFrame++;
+
+    // Silky luminous trails on transparent canvas
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.globalCompositeOperation = 'source-over';
+
+    // 1) Black Night Sky Twinkling Stars
+    const starAlphaBoost = currentStep === 1 ? 1.0 : (currentStep === 3 ? 0.35 : 0.75);
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      s.phase += s.speed;
+      const tw = (0.18 + Math.abs(Math.sin(s.phase)) * 0.82) * starAlphaBoost;
+      ctx.globalAlpha = tw;
+      ctx.fillStyle = s.tint;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.globalCompositeOperation = 'lighter';
+
+    // 2) Corner Golden-Pink Sparkler Fountains (lively on Step 1, calmer after click)
+    const fountainGap = currentStep === 1 ? 3 : 6;
+    if (fxFrame % fountainGap === 0) {
+      [18, W - 18].forEach(fx => {
+        const col = Math.random() < 0.54 ? '#ffd700' : '#ff2e88';
+        pushSpriteSpark({
+          x: fx, y: H - 6,
+          vx: (fx < W * 0.5 ? 1 : -1) * (1.0 + Math.random() * 2.0),
+          vy: -(3.9 + Math.random() * 4.6),
+          col, isStar: Math.random() < 0.34,
+          size: Math.random() < 0.34 ? 12 : 8,
+          alpha: currentStep === 1 ? 0.90 : 0.72, decay: 0.026,
+          gravity: 0.095, drag: 0.984
+        });
+      });
+    }
+
+    // 3) Floating 4-Point Diamond Sparkles
+    const diamondAlphaScale = currentStep === 3 ? 0.48 : 0.90;
+    for (let i = 0; i < ambientSparkles.length; i++) {
+      const s = ambientSparkles[i];
+      s.y += s.vy; s.phase += s.speed;
+      if (s.y < -20) { s.y = H + 20; s.x = Math.random() * W; }
+      const tw = (0.20 + 0.72 * (0.5 + 0.5 * Math.sin(s.phase))) * diamondAlphaScale;
+      ctx.globalAlpha = tw;
+      const sz = s.size * (0.7 + 0.36 * Math.sin(s.phase));
+      ctx.drawImage(starSprites[s.col], s.x - sz * 0.5, s.y - sz * 0.5, sz, sz);
+    }
+
+    // 4) Continuous Multi-Type Firework Launches (calmer after Start click)
+    const cadence = megaFireworks ? 62 : (currentStep === 1 ? 52 : (currentStep === 3 ? 155 : 92));
+    if (fxFrame % cadence === 0) {
+      launchRocket(
+        W * (0.10 + Math.random() * 0.80),
+        H * (0.10 + Math.random() * 0.44),
+        FIREWORK_TYPES[Math.floor(Math.random() * FIREWORK_TYPES.length)]
+      );
+    }
+
+    // 5) Shockwaves
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const sw = shockwaves[i];
+      sw.r += (sw.maxR - sw.r) * 0.13;
+      sw.alpha -= 0.025;
+      if (sw.alpha <= 0.01) { shockwaves.splice(i, 1); continue; }
+      ctx.strokeStyle = sw.color;
+      ctx.globalAlpha = sw.alpha;
+      ctx.lineWidth = sw.lw || 2;
+      ctx.beginPath();
+      ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // 6) Rockets
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      rockets[i].update();
+      rockets[i].draw();
+      if (rockets[i].dead) rockets.splice(i, 1);
+    }
+
+    // 7) Multi-Type Firework Trail Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      particles[i].update();
+      particles[i].draw();
+      if (particles[i].alpha <= 0.01) particles.splice(i, 1);
+    }
+
+    // 8) Glowing Diamond Star & Orb Sprite Sparks (Fountains + Heart Bursts)
+    for (let i = spriteSparks.length - 1; i >= 0; i--) {
+      const p = spriteSparks[i];
+      p.x += p.vx; p.y += p.vy;
+      p.vy += p.gravity;
+      p.vx *= p.drag; p.vy *= p.drag;
+      p.alpha -= p.decay;
+      if (p.alpha <= 0.01) { spriteSparks.splice(i, 1); continue; }
+      ctx.globalAlpha = p.alpha;
+      const spr = p.isStar ? starSprites[p.col] : orbSprites[p.col];
+      const sz = p.size * (0.48 + 0.52 * p.alpha);
+      ctx.drawImage(spr, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+    }
+
+    // 9) Graceful Shooting Stars on Step 1 Night Sky
+    if (currentStep === 1 && fxFrame % 165 === 45) {
+      spawnShootingStar();
+    }
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const st = shootingStars[i];
+      st.x += st.vx; st.y += st.vy; st.alpha -= st.decay;
+      if (st.alpha <= 0.01) { shootingStars.splice(i, 1); continue; }
+      const mag = Math.hypot(st.vx, st.vy) || 1;
+      const tx = st.x - (st.vx / mag) * st.len;
+      const ty = st.y - (st.vy / mag) * st.len;
+      const grd = ctx.createLinearGradient(st.x, st.y, tx, ty);
+      grd.addColorStop(0, `rgba(255, 255, 255, ${st.alpha.toFixed(2)})`);
+      grd.addColorStop(0.35, `rgba(255, 215, 0, ${(st.alpha * 0.72).toFixed(2)})`);
+      grd.addColorStop(1, 'rgba(255, 215, 0, 0)');
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = grd;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.globalAlpha = st.alpha;
+      ctx.drawImage(starSprites['#ffffff'], st.x - 8, st.y - 8, 16, 16);
+    }
+
+    // 10) Smooth 3D Pointer Parallax on Step 1 Celestial Emblem
+    if (currentStep === 1) {
+      tiltCurX += (tiltTargetX - tiltCurX) * 0.08;
+      tiltCurY += (tiltTargetY - tiltCurY) * 0.08;
+      emblemBtn.style.transform = `rotateX(${tiltCurX.toFixed(2)}deg) rotateY(${tiltCurY.toFixed(2)}deg)`;
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // Initial welcome multi-type fireworks + glowing diamond-heart burst on black starry sky!
+  launchSalvo(4);
+  setTimeout(() => { if (currentStep === 1) burstDiamondHeartSparkle(W * 0.5, H * 0.16, 0.88, false); }, 550);
+
+  // Tapping anywhere on Step 1 or Step 4 triggers a gentle balanced sparkle burst
+  document.getElementById('step1').addEventListener('click', (e) => {
+    if (e.target.closest('button') || e.target.closest('#emblemBtn')) return;
+    getAudioCtx();
+    burstFirework(e.clientX, e.clientY, FIREWORK_TYPES[Math.floor(Math.random() * FIREWORK_TYPES.length)], true);
+  });
+  document.getElementById('step4').addEventListener('click', (e) => {
+    if (e.target.closest('button') || e.target.closest('.f-thumb')) return;
+    getAudioCtx();
+    burstFirework(e.clientX, e.clientY, FIREWORK_TYPES[Math.floor(Math.random() * FIREWORK_TYPES.length)], true);
+  });
+
+  // =====================================================================
+  // 5) VELVET PARALLAX + KEN BURNS SLIDING PHOTO ENGINE + CINEMA VIEWER
+  // =====================================================================
+  function preloadPhotoEntry(entry, mIdx = 0) {
+    if (mIdx >= entry.urls.length) return;
+    const im = new Image();
+    im.onload = () => {
+      resolvedByFile[entry.file] = entry.urls[mIdx];
+      document.querySelectorAll(`img[data-pfile="${entry.file}"]`).forEach(el => { el.src = entry.urls[mIdx]; });
+      if (activePhotos[0] && activePhotos[0].file === entry.file && currentPhotoIdx === -1) {
+        slideToPhoto(0, 1, true);
+      }
+    };
+    im.onerror = () => preloadPhotoEntry(entry, mIdx + 1);
+    im.src = entry.urls[mIdx];
+  }
+  allPhotos.forEach(p => preloadPhotoEntry(p, 0));
+
+  function bestPhotoUrl(entry) { return resolvedByFile[entry.file] || entry.urls[0]; }
+
+  function rebuildActivePhotosUI() {
+    activePhotos = allPhotos.filter(p => p.enabled !== false);
+    if (!activePhotos.length && allPhotos.length) {
+      allPhotos[0].enabled = true;
+      activePhotos = [allPhotos[0]];
+    }
+
+    photoDots.innerHTML = '';
+    zoomDots.innerHTML = '';
+    thumbStrip.innerHTML = '';
+    dotEls = [];
+    zoomDotEls = [];
+
+    activePhotos.forEach((p, idx) => {
+      const dot = document.createElement('span');
+      dot.className = 'p-dot' + (idx === 0 ? ' active' : '');
+      dot.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        manualPhotoLockUntil = performance.now() + 4500;
+        const dir = idx >= currentPhotoIdx ? 1 : -1;
+        playSoftPhotoTouchNote(idx);
+        slideToPhoto(idx, dir, false);
+      });
+      photoDots.appendChild(dot);
+      dotEls.push(dot);
+
+      const zDot = document.createElement('span');
+      zDot.className = 'p-dot' + (idx === 0 ? ' active' : '');
+      zDot.addEventListener('click', () => setZoomPhoto(idx));
+      zoomDots.appendChild(zDot);
+      zoomDotEls.push(zDot);
+
+      const th = document.createElement('img');
+      th.className = 'f-thumb';
+      th.dataset.pfile = p.file;
+      th.alt = p.title;
+      th.src = bestPhotoUrl(p);
+      th.addEventListener('click', (ev) => {
+        spawnSoftTapHalo(ev.clientX, ev.clientY);
+        openZoom(idx);
+      });
+      thumbStrip.appendChild(th);
+    });
+
+    currentPhotoIdx = -1;
+    slideToPhoto(0, 1, true);
+  }
+
+  function slideToPhoto(idx, direction = 1, instant = false) {
+    if (!activePhotos.length) return;
+    const safe = Math.max(0, Math.min(activePhotos.length - 1, idx));
+    if (safe === currentPhotoIdx && !instant) return;
+    const prevIdx = currentPhotoIdx;
+    currentPhotoIdx = safe;
+    const entry = activePhotos[safe];
+    const url = bestPhotoUrl(entry);
+
+    clearTimeout(kenBurnsTimer);
+
+    const eIn = activeEdge === 'A' ? edgeB : edgeA;
+    const eOut = activeEdge === 'A' ? edgeA : edgeB;
+    activeEdge = activeEdge === 'A' ? 'B' : 'A';
+    eIn.style.backgroundImage = `url("${url}")`;
+    eIn.classList.add('show');
+    eOut.classList.remove('show');
+
+    const pIn = activePhoto === 'A' ? photoB : photoA;
+    const pOut = activePhoto === 'A' ? photoA : photoB;
+    activePhoto = activePhoto === 'A' ? 'B' : 'A';
+
+    pIn.classList.remove('animating', 'is-active', 'ken-burns', 'exit-left', 'exit-right');
+    pIn.src = url;
+
+    if (instant || prevIdx === -1) {
+      pIn.style.transform = 'translate3d(0, 0, 0) scale(1.00)';
+      pIn.style.opacity = '1';
+      pIn.classList.add('is-active');
+      pOut.classList.remove('animating', 'is-active', 'ken-burns', 'exit-left', 'exit-right');
+      pOut.style.opacity = '0';
+      kenBurnsTimer = setTimeout(() => {
+        pIn.style.transform = '';
+        pIn.classList.add('ken-burns');
+      }, 80);
+    } else {
+      pIn.style.transform = direction >= 0 ? 'translate3d(58%, 0, 0) scale(1.02)' : 'translate3d(-58%, 0, 0) scale(1.02)';
+      pIn.style.opacity = '0';
+      void pIn.offsetWidth;
+      pIn.classList.add('animating');
+      pOut.classList.remove('ken-burns');
+      pOut.classList.add('animating');
+      pIn.style.transform = '';
+      pIn.style.opacity = '';
+      pOut.style.transform = '';
+      pOut.style.opacity = '';
+      pIn.classList.add('is-active');
+      pOut.classList.remove('is-active');
+      pOut.classList.add(direction >= 0 ? 'exit-left' : 'exit-right');
+
+      kenBurnsTimer = setTimeout(() => {
+        if (pIn.classList.contains('is-active')) {
+          pIn.classList.remove('animating');
+          pIn.classList.add('ken-burns');
+        }
+      }, 1180);
+    }
+
+    dotEls.forEach((d, i) => d.classList.toggle('active', i === safe));
+  }
+  rebuildActivePhotosUI();
+
+  document.getElementById('prevPhotoBtn').addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    manualPhotoLockUntil = performance.now() + 4500;
+    const prev = (currentPhotoIdx - 1 + activePhotos.length) % activePhotos.length;
+    playSoftPhotoTouchNote(prev);
+    spawnSoftTapHalo(ev.clientX, ev.clientY);
+    slideToPhoto(prev, -1, false);
+  });
+  document.getElementById('nextPhotoBtn').addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    manualPhotoLockUntil = performance.now() + 4500;
+    const next = (currentPhotoIdx + 1) % activePhotos.length;
+    playSoftPhotoTouchNote(next);
+    spawnSoftTapHalo(ev.clientX, ev.clientY);
+    slideToPhoto(next, 1, false);
+  });
+
+  const photoWindow = document.getElementById('photoWindow');
+  let swipeStartX = 0, swipeStartY = 0, swipeMoved = false;
+  photoWindow.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.slide-nav-btn')) return;
+    swipeStartX = e.clientX; swipeStartY = e.clientY; swipeMoved = false;
+  });
+  photoWindow.addEventListener('pointerup', (e) => {
+    if (e.target.closest('.slide-nav-btn')) return;
+    const dx = e.clientX - swipeStartX;
+    const dy = e.clientY - swipeStartY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      swipeMoved = true;
+      manualPhotoLockUntil = performance.now() + 4500;
+      const target = dx < 0
+        ? (currentPhotoIdx + 1) % activePhotos.length
+        : (currentPhotoIdx - 1 + activePhotos.length) % activePhotos.length;
+      playSoftPhotoTouchNote(target);
+      slideToPhoto(target, dx < 0 ? 1 : -1, false);
+    } else if (!swipeMoved && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+      spawnSoftTapHalo(e.clientX, e.clientY);
+      openZoom(Math.max(0, currentPhotoIdx));
+    }
+  });
+
+  function setZoomPhoto(idx, withChime = true) {
+    if (!activePhotos.length) return;
+    zoomIdx = (idx + activePhotos.length) % activePhotos.length;
+    if (withChime) playSoftPhotoTouchNote(zoomIdx);
+    zoomImg.classList.add('swapping');
+    setTimeout(() => {
+      zoomImg.src = bestPhotoUrl(activePhotos[zoomIdx]);
+      zoomLabel.textContent = `${String(zoomIdx + 1).padStart(2, '0')} / ${String(activePhotos.length).padStart(2, '0')} • यादें 2024–26`;
+      zoomDotEls.forEach((d, i) => d.classList.toggle('active', i === zoomIdx));
+      zoomImg.classList.remove('swapping');
+    }, 170);
+  }
+
+  function openZoom(idx) {
+    if (!activePhotos[idx]) return;
+    zoomOpen = true;
+    zoomIdx = idx;
+    playSoftPhotoTouchNote(idx);
+    zoomImg.classList.remove('swapping');
+    zoomImg.src = bestPhotoUrl(activePhotos[idx]);
+    zoomLabel.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(activePhotos.length).padStart(2, '0')} • यादें 2024–26`;
+    zoomDotEls.forEach((d, i) => d.classList.toggle('active', i === idx));
+    zoomModal.classList.add('open');
+  }
+
+  function closeZoom() {
+    zoomOpen = false;
+    zoomModal.classList.remove('open');
+  }
+
+  document.getElementById('zoomPrevBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    setZoomPhoto(zoomIdx - 1, true);
+  });
+  document.getElementById('zoomNextBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    setZoomPhoto(zoomIdx + 1, true);
+  });
+  document.getElementById('closeZoomBtn').addEventListener('click', closeZoom);
+  zoomModal.addEventListener('click', (e) => { if (e.target === zoomModal) closeZoom(); });
+
+  let zSwipeX = 0;
+  zoomStage.addEventListener('pointerdown', (e) => { zSwipeX = e.clientX; });
+  zoomStage.addEventListener('pointerup', (e) => {
+    const dx = e.clientX - zSwipeX;
+    if (Math.abs(dx) > 45) {
+      if (dx < 0) setZoomPhoto(zoomIdx + 1, true);
+      else setZoomPhoto(zoomIdx - 1, true);
+    }
+  });
+
+  // Optional Photo Order Manager (accessible via ?edit=1)
+  function renderPhotoManager() {
+    mgrGrid.innerHTML = '';
+    const activeCount = allPhotos.filter(p => p.enabled !== false).length;
+    allPhotos.forEach((p, idx) => {
+      const isEnabled = p.enabled !== false;
+      const isFirstActive = isEnabled && activePhotos[0] && activePhotos[0].file === p.file;
+      const card = document.createElement('div');
+      card.className = 'mgr-item' + (isFirstActive ? ' is-first' : '') + (!isEnabled ? ' is-hidden' : '');
+
+      const img = document.createElement('img');
+      img.dataset.pfile = p.file;
+      img.src = bestPhotoUrl(p);
+      img.alt = p.file;
+
+      const meta = document.createElement('div');
+      meta.className = 'mgr-meta';
+      meta.textContent = isFirstActive ? '⭐ 1st फ़ोटो' : (isEnabled ? `फ़ोटो #${idx + 1}` : 'हटाई गई');
+
+      const btns = document.createElement('div');
+      btns.className = 'mgr-btns';
+
+      const bFirst = document.createElement('button');
+      bFirst.type = 'button';
+      bFirst.className = 'mgr-mini first';
+      bFirst.textContent = '⭐ 1st बनाएँ';
+      bFirst.addEventListener('click', () => {
+        p.enabled = true;
+        allPhotos.splice(idx, 1);
+        allPhotos.unshift(p);
+        rebuildActivePhotosUI();
+        renderPhotoManager();
+        mgrStatus.textContent = '✅ यह फ़ोटो पहले नंबर पर सेट हो गई!';
+      });
+
+      const bToggle = document.createElement('button');
+      bToggle.type = 'button';
+      bToggle.className = 'mgr-mini' + (isEnabled ? ' del' : '');
+      bToggle.textContent = isEnabled ? '🗑️ हटाएँ' : '↩️ वापस जोड़ें';
+      bToggle.addEventListener('click', () => {
+        if (isEnabled && activeCount <= 1) {
+          mgrStatus.textContent = 'कम से कम 1 फ़ोटो रखना ज़रूरी है।';
+          return;
+        }
+        p.enabled = !isEnabled;
+        rebuildActivePhotosUI();
+        renderPhotoManager();
+        mgrStatus.textContent = p.enabled ? '✅ फ़ोटो वापस जोड़ दी गई।' : '🗑️ फ़ोटो हटा दी गई!';
+      });
+
+      btns.appendChild(bFirst); btns.appendChild(bToggle);
+      card.appendChild(img); card.appendChild(meta); card.appendChild(btns);
+      mgrGrid.appendChild(card);
+    });
+  }
+
+  mgrBtn.addEventListener('click', () => { renderPhotoManager(); mgrModal.classList.add('open'); });
+  document.getElementById('closeMgrBtn').addEventListener('click', () => mgrModal.classList.remove('open'));
+  mgrModal.addEventListener('click', (e) => { if (e.target === mgrModal) mgrModal.classList.remove('open'); });
+
+  document.getElementById('exportCleanBtn').addEventListener('click', () => {
+    const finalPhotos = allPhotos.filter(p => p.enabled !== false);
+    const exportCfg = { photos: finalPhotos, hideManager: true };
+    const cloneDoc = document.documentElement.cloneNode(true);
+    const cfgTag = cloneDoc.querySelector('#photoConfigData');
+    if (cfgTag) cfgTag.textContent = JSON.stringify(exportCfg);
+
+    cloneDoc.querySelector('body').className = 'dim-photo';
+    cloneDoc.querySelectorAll('.step').forEach((el, i) => {
+      el.classList.remove('passed');
+      el.classList.toggle('active', i === 0);
+    });
+    cloneDoc.querySelectorAll('.modal-bg').forEach(el => el.classList.remove('open'));
+    cloneDoc.querySelector('#topHud').classList.remove('visible');
+    cloneDoc.querySelector('#mgrBtn').classList.add('hidden');
+    cloneDoc.querySelector('#namesTrack').innerHTML = '';
+    cloneDoc.querySelector('#dirGrid').innerHTML = '';
+    cloneDoc.querySelector('#photoDots').innerHTML = '';
+    cloneDoc.querySelector('#zoomDots').innerHTML = '';
+    cloneDoc.querySelector('#thumbStrip').innerHTML = '';
+
+    const htmlStr = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+    const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    a.click();
+    mgrStatus.textContent = `🎉 फाइनल index.html (${finalPhotos.length} फ़ोटो के साथ) डाउनलोड हो गई!`;
+  });
+
+  // =====================================================================
+  // 6) SMOOTH TYPEWRITER ENGINE FOR PERSONAL MESSAGES (Mixed Shared + Varied)
+  // =====================================================================
+  function formatRichMessage(rawStr, nameStr) {
+    let safe = rawStr
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    const escapedName = nameStr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    safe = safe.replace(new RegExp(escapedName, 'g'), `<strong>${nameStr}</strong>`);
+    safe = safe.replace(/18 फरवरी/g, '<strong>18 फरवरी</strong>');
+    safe = safe.replace(/D\.El\.Ed\. \(2024–26\)/g, '<strong>D.El.Ed. (2024–26)</strong>');
+    safe = safe.replace(/D\.El\.Ed\. 2024–26/g, '<strong>D.El.Ed. 2024–26</strong>');
+    safe = safe.replace(/2027/g, '<strong>2027</strong>');
+    return safe.replace(/\n/g, '<br>');
+  }
+
+  function stopTypewriter() {
+    if (typeTimer) {
+      clearTimeout(typeTimer);
+      typeTimer = null;
+    }
+    isTyping = false;
+  }
+
+  function revealFullMessageImmediately() {
+    stopTypewriter();
+    wcMsg.innerHTML = formatRichMessage(fullMsgText, activeFriendName);
+    wcSign.classList.add('visible');
+  }
+
+  function startTypewriterMessage(idx) {
+    stopTypewriter();
+    const clickedName = NAMES[idx];
+    const tplIndex = TEMPLATE_MAP[idx % TEMPLATE_MAP.length] || 0;
+    const rawTemplate = MESSAGE_TEMPLATES[tplIndex] || MESSAGE_TEMPLATES[0];
+
+    activeFriendName = clickedName;
+    fullMsgText = rawTemplate.replace('{NAME}', clickedName);
+    wcMsg.innerHTML = '<span class="type-cursor"></span>';
+    wcSign.classList.remove('visible');
+    isTyping = true;
+
+    const chars = Array.from(fullMsgText);
+    let pos = 0;
+
+    function typeNext() {
+      if (!isTyping) return;
+      pos++;
+      const slice = chars.slice(0, pos).join('');
+      const lastChar = chars[pos - 1] || '';
+
+      if (pos < chars.length) {
+        wcMsg.innerHTML = formatRichMessage(slice, clickedName) + '<span class="type-cursor"></span>';
+        if (wishCard.scrollHeight > wishCard.clientHeight) {
+          wishCard.scrollTop = wishCard.scrollHeight;
+        }
+        let delay = 32;
+        if (lastChar === '\n') delay = 210;
+        else if (lastChar === '।' || lastChar === '!' || lastChar === ',') delay = 140;
+        typeTimer = setTimeout(typeNext, delay);
+      } else {
+        isTyping = false;
+        typeTimer = null;
+        wcMsg.innerHTML = formatRichMessage(fullMsgText, clickedName);
+        wcSign.classList.add('visible');
+      }
+    }
+
+    typeTimer = setTimeout(typeNext, 240);
+  }
+
+  wcMsg.addEventListener('click', () => {
+    if (isTyping) revealFullMessageImmediately();
+  });
+
+  // Build Pure White 38 Names + Finale Directory
+  const nameBtns = [];
+  NAMES.forEach((name, i) => {
+    const numStr = String(i + 1).padStart(2, '0');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'name-btn';
+    btn.innerHTML = `<span class="n-num">${numStr}</span><span class="n-txt">${name}</span>`;
+    btn.addEventListener('click', (ev) => {
+      const r = btn.getBoundingClientRect();
+      triggerNameDhamaka(i, ev.clientX || (r.left + r.width / 2), ev.clientY || (r.top + r.height / 2), false);
+    });
+    namesTrack.appendChild(btn);
+    nameBtns.push(btn);
+
+    const di = document.createElement('button');
+    di.type = 'button';
+    di.className = 'dir-item';
+    di.textContent = `${numStr}. ${name}`;
+    di.addEventListener('click', (ev) => {
+      dirModal.classList.remove('open');
+      const r = di.getBoundingClientRect();
+      triggerNameDhamaka(i, ev.clientX || (r.left + r.width / 2), ev.clientY || (r.top + r.height / 2), true);
+    });
+    dirGrid.appendChild(di);
+  });
+
+  function triggerNameDhamaka(idx, x, y, fromFinale) {
+    wishFromFinale = fromFinale;
+    if (!fromFinale && running && !finished) {
+      pausedBeforeWish = paused;
+      setPaused(true);
+    }
+    document.body.classList.add('fx-front');
+    launchMegaDhamaka(x, y, true);
+
+    const clickedName = NAMES[idx];
+    wcName.textContent = clickedName;
+    wcMsg.innerHTML = '';
+    wcSign.classList.remove('visible');
+
+    setTimeout(() => {
+      wishModal.classList.add('open');
+      startTypewriterMessage(idx);
+    }, 260);
+  }
+
+  function closeWish() {
+    stopTypewriter();
+    wishModal.classList.remove('open');
+    document.body.classList.toggle('fx-front', currentStep === 2);
+    if (!wishFromFinale && running && !finished && !pausedBeforeWish) setPaused(false);
+  }
+  document.getElementById('closeWishBtn').addEventListener('click', closeWish);
+  wishModal.addEventListener('click', (e) => { if (e.target === wishModal) closeWish(); });
+  document.getElementById('openDirBtn').addEventListener('click', () => dirModal.classList.add('open'));
+  document.getElementById('closeDirBtn').addEventListener('click', () => dirModal.classList.remove('open'));
+  dirModal.addEventListener('click', (e) => { if (e.target === dirModal) dirModal.classList.remove('open'); });
+
+  // =====================================================================
+  // 7) MASTER 4-STEP TIMELINE + SMOOTH AUDIO FADE-IN & FADE-OUT
+  // =====================================================================
+  mainAudio.addEventListener('loadedmetadata', () => {
+    if (isFinite(mainAudio.duration) && mainAudio.duration > 5) totalDur = mainAudio.duration;
+  });
+  mainAudio.addEventListener('playing', () => { audioPlaying = true; });
+  mainAudio.addEventListener('ended', () => {
+    audioPlaying = false;
+    finishShow();
+  });
+
+  function fmt(sec) {
+    const s = Math.max(0, Math.min(totalDur, Math.floor(sec)));
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }
+
+  function setStep(num) {
+    if (currentStep === num) return;
+    currentStep = num;
+    steps.forEach((el, idx) => {
+      const sNum = idx + 1;
+      el.classList.toggle('active', sNum === num);
+      el.classList.toggle('passed', sNum < num);
+    });
+    document.body.classList.toggle('show-photos', num !== 1);
+    document.body.classList.toggle('dim-photo', num !== 3);
+    document.body.classList.toggle('fx-front', num === 2);
+    megaFireworks = (num === 2);
+    if (!appConfig.hideManager || location.search.includes('edit=1')) {
+      mgrBtn.style.display = num === 1 ? 'inline-flex' : 'none';
+    }
+  }
+
+  function setPaused(val) {
+    if (!running || finished) return;
+    paused = val;
+    if (paused) {
+      try { mainAudio.pause(); } catch (e) {}
+    } else {
+      prevTs = 0;
+      if (elapsed < totalDur - 0.3) mainAudio.play().catch(() => {});
+    }
+  }
+
+  function finishShow() {
+    if (finished) return;
+    finished = true;
+    running = false;
+    paused = false;
+    elapsed = totalDur;
+    progressFill.style.width = '100%';
+    hudClock.textContent = `${fmt(totalDur)} / ${fmt(totalDur)}`;
+    slideToPhoto(activePhotos.length - 1, 1, false);
+    setStep(4);
+    try { mainAudio.pause(); mainAudio.volume = 0; } catch (e) {}
+
+    playEmotionalClosingChime();
+    launchSalvo(3);
+  }
+
+  function applyAudioEnvelope(curSec) {
+    if (mainAudio.muted) return;
+    let vol = 1.0;
+    if (curSec < FADE_IN_SEC) {
+      const r = Math.max(0, curSec / FADE_IN_SEC);
+      vol = Math.max(0.01, r * r * (3 - 2 * r));
+    } else if (totalDur - curSec < FADE_OUT_SEC) {
+      const rem = Math.max(0, (totalDur - curSec) / FADE_OUT_SEC);
+      vol = Math.max(0.0, rem * rem);
+    }
+    try { mainAudio.volume = vol; } catch (e) {}
+  }
+
+  function masterFrame(ts) {
+    if (!prevTs) prevTs = ts;
+    const dt = Math.min(0.05, (ts - prevTs) / 1000);
+    prevTs = ts;
+
+    renderFX();
+
+    if (running && !paused && !finished) {
+      if (audioPlaying && !mainAudio.paused && !mainAudio.ended) {
+        elapsed = mainAudio.currentTime;
+        applyAudioEnvelope(elapsed);
+      } else {
+        elapsed += dt;
+      }
+
+      const pct = Math.max(0, Math.min(1, elapsed / totalDur));
+      progressFill.style.width = `${(pct * 100).toFixed(2)}%`;
+      hudClock.textContent = `${fmt(elapsed)} / ${fmt(totalDur)}`;
+
+      const step2End = totalDur * 0.125;
+      const step3End = totalDur * 0.865;
+
+      if (elapsed < step2End) {
+        setStep(2);
+        if (elapsed > 2.2 && !switched2027) {
+          switched2027 = true;
+          yearHero.classList.add('blast-out');
+          setTimeout(() => {
+            yearHero.textContent = '2027';
+            yearHero.classList.remove('blast-out');
+            yearHero.classList.add('blast-in');
+            step2Sub.classList.add('show');
+            launchMegaDhamaka(W * 0.5, H * 0.36, true);
+            launchSalvo(3);
+          }, 260);
+        }
+      } else if (elapsed < step3End) {
+        setStep(3);
+        const p3 = (elapsed - step2End) / Math.max(1, step3End - step2End);
+
+        if (!zoomOpen && performance.now() > manualPhotoLockUntil) {
+          const targetPhoto = Math.min(activePhotos.length - 1, Math.floor(p3 * activePhotos.length));
+          if (targetPhoto !== currentPhotoIdx) {
+            slideToPhoto(targetPhoto, targetPhoto > currentPhotoIdx ? 1 : -1, false);
+          }
+        }
+
+        const vpH = namesViewport.clientHeight || 210;
+        const trH = namesTrack.scrollHeight || 680;
+        const startY = vpH * 0.52;
+        const endY = Math.min(0, -(trH - vpH * 0.72));
+        const curY = startY + (endY - startY) * p3;
+        namesTrack.style.transform = `translate3d(0, ${curY.toFixed(1)}px, 0)`;
+
+        const vr = namesViewport.getBoundingClientRect();
+        const midY = vr.top + vr.height * 0.5;
+        for (let i = 0; i < nameBtns.length; i++) {
+          const cr = nameBtns[i].getBoundingClientRect();
+          const inBand = Math.abs((cr.top + cr.height * 0.5) - midY) < 28;
+          nameBtns[i].classList.toggle('focus-row', inBand);
+        }
+      } else if (elapsed < totalDur) {
+        if (currentStep !== 4) {
+          slideToPhoto(activePhotos.length - 1, 1, false);
+          setStep(4);
+        }
+      } else {
+        finishShow();
+      }
+    }
+
+    requestAnimationFrame(masterFrame);
+  }
+  requestAnimationFrame(masterFrame);
+
+  function startExperience() {
+    stopTypewriter();
+    wishModal.classList.remove('open');
+    dirModal.classList.remove('open');
+    zoomModal.classList.remove('open');
+    mgrModal.classList.remove('open');
+    zoomOpen = false;
+
+    fadeOutIntroMusic();
+    playEmotionalIntroMelody();
+
+    // Graceful, balanced celebration burst on tap (light & clean!)
+    burstDiamondHeartSparkle(W * 0.5, H * 0.30, 0.85, false);
+    launchSalvo(2);
+
+    elapsed = 0;
+    running = true;
+    paused = false;
+    finished = false;
+    audioPlaying = false;
+    switched2027 = false;
+    manualPhotoLockUntil = 0;
+    prevTs = 0;
+    progressFill.style.width = '0%';
+    topHud.classList.add('visible');
+
+    yearHero.textContent = '2026';
+    yearHero.classList.remove('blast-out', 'blast-in');
+    step2Sub.classList.remove('show');
+
+    slideToPhoto(0, 1, true);
+    setStep(2);
+
+    try {
+      mainAudio.currentTime = 0;
+      mainAudio.volume = 0.01;
+      mainAudio.play().catch(() => {});
+    } catch (e) {}
+  }
+
+  document.getElementById('openBtn').addEventListener('click', startExperience);
+  emblemBtn.addEventListener('click', startExperience);
+  document.getElementById('replayBtn').addEventListener('click', startExperience);
+});
+</script>
+</body>
+</html>
